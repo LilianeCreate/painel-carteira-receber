@@ -111,6 +111,9 @@
 }
 
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{
   background:var(--plane);
   color:var(--ink);
@@ -456,22 +459,135 @@ tr.det td{background:var(--surface)}
 @media (max-width:520px){.brand{width:20px}}
 </style>
 
-<div class="wrap">
+<style>
+/* ===== esqueleto de painel: lateral fixa + topo que acompanha a rolagem ===== */
+.app{display:grid;grid-template-columns:238px minmax(0,1fr);min-height:100vh}
+.mainpane{min-width:0;display:flex;flex-direction:column}
 
-  <header class="masthead">
-    <div class="brandrow">
+.sidenav{
+  position:sticky;top:0;align-self:start;height:100vh;overflow:auto;
+  background:var(--ink);color:#fff;display:flex;flex-direction:column;gap:4px;padding:20px 14px 18px;
+}
+.sn-brand{display:flex;align-items:center;gap:10px;padding:0 8px 16px;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,.14)}
+.sn-brand svg{width:26px;flex:none}
+.sn-brand b{font-family:Lexend,system-ui,sans-serif;font-size:14px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.sn-brand span{display:block;font-size:10.5px;font-weight:400;color:rgba(255,255,255,.62);letter-spacing:.02em}
+.sn-sec{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.42);padding:14px 10px 6px}
+.sidenav a{
+  display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--r-sm);
+  color:rgba(255,255,255,.80);text-decoration:none;font-size:13px;font-weight:500;line-height:1.3;
+  transition:background .14s,color .14s;
+}
+.sidenav a:hover{background:rgba(255,255,255,.09);color:#fff}
+.sidenav a.on{background:var(--gold);color:#fff;font-weight:600}
+.sidenav a i{width:7px;height:7px;border-radius:50%;flex:none;background:currentColor;opacity:.55}
+.sidenav a.on i{opacity:1}
+.sn-foot{margin-top:auto;padding:14px 10px 0;border-top:1px solid rgba(255,255,255,.14);font-size:11px;color:rgba(255,255,255,.58);line-height:1.5}
+
+.topbar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  padding:13px 26px;background:color-mix(in srgb, var(--surface) 86%, transparent);
+  backdrop-filter:saturate(1.6) blur(10px);border-bottom:1px solid var(--hair);
+}
+.tb-t{display:flex;flex-direction:column;gap:1px;margin-right:auto;min-width:0}
+.tb-t h1{font-family:Lexend,system-ui,sans-serif;font-weight:600;font-size:19px;letter-spacing:-.02em;margin:0;line-height:1.15}
+.tb-t .base{font-size:11.5px;color:var(--muted);font-weight:500}
+.tb-facts{display:flex;gap:16px;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.tb-facts b{color:var(--ink);font-weight:600}
+@media (max-width:980px){.tb-facts{display:none}}
+
+/* ===== faixa de destaque: o numero principal em banner, nao em cartao ===== */
+.herobar{
+  display:flex;align-items:center;gap:30px;flex-wrap:wrap;
+  background:linear-gradient(110deg, var(--ink) 0%, #16305c 58%, #1e3a8a 100%);
+  color:#fff;border-radius:var(--r);padding:24px 28px;box-shadow:var(--lift-hi);position:relative;overflow:hidden;
+}
+.herobar::after{content:"";position:absolute;right:-70px;top:-90px;width:300px;height:300px;pointer-events:none;
+  background:radial-gradient(circle at center, rgba(161,98,7,.42) 0%, transparent 66%)}
+.hb-main{display:flex;flex-direction:column;gap:2px;position:relative}
+.hb-main .lbl{font-size:11.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:9px}
+.hb-main .lbl::before{content:"";width:26px;height:3px;border-radius:2px;background:var(--gold)}
+.hb-main .fig{font-family:Lexend,system-ui,sans-serif;font-weight:700;font-size:clamp(2.3rem,5vw,3.2rem);
+  line-height:1.04;letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin-top:4px}
+.hb-main .fig small{font-size:.38em;font-weight:600;color:rgba(255,255,255,.72);margin-right:.3em;vertical-align:.36em}
+.hb-side{display:flex;gap:28px;flex-wrap:wrap;position:relative;margin-left:auto}
+.hb-side div{display:flex;flex-direction:column;gap:3px}
+.hb-side .k{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.66);display:flex;align-items:center;gap:7px}
+.hb-side .v{font-family:Lexend,system-ui,sans-serif;font-weight:600;font-size:21px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+@media (max-width:760px){.herobar{gap:18px}.hb-side{margin-left:0;gap:22px}}
+
+/* ===== indicadores em uma linha ===== */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:1080px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== lateral vira topo no celular ===== */
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .sidenav{position:static;height:auto;min-width:0;flex-direction:row;align-items:center;gap:6px;overflow-x:auto;padding:10px 14px}
+  .sn-brand{border-bottom:0;padding:0 10px 0 0;margin:0;border-right:1px solid rgba(255,255,255,.14);flex:none}
+  .sn-brand b span{display:none}
+  .sn-sec,.sn-foot{display:none}
+  .sidenav a{white-space:nowrap;padding:7px 11px;font-size:12.5px}
+  .topbar{padding:12px 16px}
+}
+/* min-width:0 e obrigatorio aqui: .wrap virou item flex dentro de .mainpane,
+   e item flex tem min-width:auto - sem isso ela se recusa a encolher abaixo da
+   largura minima da tabela (min-width:720px) e estoura a tela no celular.
+   As rolagens horizontais internas (.tblwrap e .chartbox) continuam cuidando
+   da tabela e dos graficos. */
+/* width:100% e essencial: a regra original traz margin:0 auto, e margem
+   automatica desliga o stretch do item flex, fazendo a .wrap adotar a largura
+   do proprio conteudo (a tabela de 720px) e estourar a tela. Com largura
+   explicita ela volta a seguir o contenedor e a tabela rola dentro da .tblwrap. */
+.wrap{width:100%;max-width:1240px;padding:22px 26px 64px;min-width:0}
+.mainpane > .wrap, .panel, .kpis, .herobar, .duo, .topgrid{min-width:0}
+/* a tabela tem min-width:720px de proposito (legibilidade das colunas).
+   Ela deve rolar DENTRO do seu involucro, nunca empurrar a pagina: */
+.tblwrap, .chartbox{min-width:0;max-width:100%}
+.panel > *{min-width:0}
+table{max-width:none}
+/* corrige estouro horizontal no celular: a faixa de destaque e a grade
+   de indicadores nao cabiam em 375px e empurravam a pagina para o lado */
+/* sem overflow:clip aqui - ele escondia o estouro em vez de corrigir */
+@media (max-width:620px){
+  .kpis{grid-template-columns:1fr}
+  .herobar{padding:20px 18px;gap:16px}
+  .hb-main .fig{font-size:clamp(1.7rem,8.4vw,2.4rem)}
+  .hb-main .fig small{font-size:.42em}
+  .hb-side{margin-left:0;gap:20px}
+  .hb-side .v{font-size:18px}
+}
+@media (max-width:900px){.wrap{padding:18px 16px 56px}}
+</style>
+<div class="app">
+
+  <aside class="sidenav">
+    <div class="sn-brand">
       <svg class="brand" viewBox="-150 0 300 392" role="img" aria-label="Petro House"><polygon points="-100,0 0,0 -50,98" fill="#FF8A72"/><polygon points="0,0 100,0 50,98" fill="#FF8A72"/><polygon points="-150,98 -50,98 -100,196" fill="#FC4A21"/><polygon points="-50,98 50,98 0,196" fill="#FC4A21"/><polygon points="50,98 150,98 100,196" fill="#FC4A21"/><polygon points="-100,196 0,196 -50,294" fill="#D82B00"/><polygon points="0,196 100,196 50,294" fill="#D82B00"/><polygon points="-50,294 50,294 0,392" fill="#8E1A00"/></svg>
-      <div class="eyebrow">Petro House &middot; Apoio à Extração de Petróleo &middot; <span id="hd-base">Base 03/09/2026</span></div>
+      <b>Petro House<span>Apoio à Extração de Petróleo</span></b>
     </div>
-    <h1>Carteira a Receber</h1>
-    <p class="sub" id="hd-sub">Consolidação das notas de serviço, faturas de locação e vendas emitidas entre set/2025 e ago/2026. Canceladas, substituídas, inutilizadas e notas de remessa ficam fora do saldo.</p>
-    <div class="stamp">
-      <div class="facts">
-        <span>Fonte: <b id="st-src">PLANILHA PETRO &mdash; FINANCEIRO ATUAL.xlsx <span style="color:var(--accent)">&middot; SharePoint</span></b></span>
-        <span>Títulos válidos: <b id="st-n">—</b></span>
-        <span>Em aberto: <b id="st-o">—</b></span>
-      </div>
-      <div class="syncwrap">
+    <div class="sn-sec">Bloco 1 &middot; faturamento</div>
+    <a href="#v-geral" class="on" data-sec="v-geral"><i></i>Visão geral</a>
+    <a href="#v-venc" data-sec="v-venc"><i></i>Vencimentos e clientes</a>
+    <a href="#sec-pizza" data-sec="sec-pizza"><i></i>Recebido por empresa</a>
+    <a href="#sec-tit" data-sec="sec-tit"><i></i>Títulos em aberto</a>
+    <div class="sn-sec">Bloco 2 &middot; Monday</div>
+    <a href="#sec-md" data-sec="sec-md"><i></i>Pedidos a faturar</a>
+    <div class="sn-foot">Atualiza sozinho de segunda a sexta, às 8h e às 14h.</div>
+  </aside>
+
+ <div class="mainpane">
+
+  <header class="topbar">
+    <div class="tb-t">
+      <h1>Carteira a Receber</h1>
+      <span class="base" id="hd-base">Base 03/09/2026</span>
+    </div>
+    <div class="tb-facts">
+      <span>Títulos válidos <b id="st-n">—</b></span>
+      <span>Em aberto <b id="st-o">—</b></span>
+    </div>
+    <div class="syncwrap">
         <div class="syncstate" id="sync-state" data-s="idle">
           <i class="led"></i>
           <span class="txt" id="sync-txt">Atualização automática</span>
@@ -485,33 +601,36 @@ tr.det td{background:var(--surface)}
         <input type="file" id="file-in" accept=".xlsx,.xlsm,.xls" hidden>
         <a class="lnk" id="lnk-sp" href="https://petrohousebr.sharepoint.com/:x:/r/sites/intranet/_layouts/15/Doc.aspx?sourcedoc=%7BB66EC6E4-140A-4421-9CB7-F83ACA1716F3%7D&amp;file=PLANILHA%20PETRO%20-%20FINANCEIRO%20ATUAL.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">Abrir no SharePoint</a>
         <a class="lnk sec" id="btn-trocar" href="#" hidden>trocar arquivo</a>
-      </div>
     </div>
   </header>
 
-  <div class="blococab">
+  <div class="wrap">
+
+  <div class="blococab" id="v-geral">
     <span class="n">Bloco 1 &middot; planilha de faturamento</span>
     <span class="t">Notas emitidas</span>
-    <span class="d">Notas fiscais e faturas <b>já emitidas</b> e ainda não recebidas. É este o valor que a empresa tem a receber hoje.</span>
+    <span class="d" id="hd-sub">Notas fiscais e faturas <b>já emitidas</b> e ainda não recebidas. É este o valor que a empresa tem a receber hoje.</span>
+    <span class="d" style="margin-top:4px">Fonte: <b id="st-src">PLANILHA PETRO &mdash; FINANCEIRO ATUAL.xlsx</b></span>
   </div>
 
-  <section class="topgrid">
-    <div class="hero">
+  <section class="herobar">
+    <div class="hb-main">
       <div class="lbl">Total em aberto</div>
       <div class="fig"><small>R$</small><span id="hero-total">—</span></div>
-      <div class="split">
-        <div>
-          <div class="k"><i class="dot" style="background:var(--crit)"></i>Vencido</div>
-          <div class="v" id="hero-venc">—</div>
-        </div>
-        <div>
-          <div class="k"><i class="dot" style="background:var(--s1)"></i>A vencer</div>
-          <div class="v" id="hero-avencer">—</div>
-        </div>
+    </div>
+    <div class="hb-side">
+      <div>
+        <div class="k"><i class="dot" style="background:var(--crit)"></i>Vencido</div>
+        <div class="v" id="hero-venc">—</div>
+      </div>
+      <div>
+        <div class="k"><i class="dot" style="background:#7fb2ff"></i>A vencer</div>
+        <div class="v" id="hero-avencer">—</div>
       </div>
     </div>
+  </section>
 
-    <div class="kpis">
+  <section class="kpis">
       <div class="kpi">
         <div class="k" id="k-30k">Vence até o fim do mês</div>
         <div class="v" id="k-30">—</div>
@@ -532,7 +651,6 @@ tr.det td{background:var(--surface)}
         <div class="v" id="k-pct">—</div>
         <div class="n">do emitido no período já recebido</div>
       </div>
-    </div>
   </section>
 
   <hr class="divisor">
@@ -598,7 +716,7 @@ tr.det td{background:var(--surface)}
     <div class="axnote"><span id="md-foot">—</span><span id="md-when">—</span></div>
   </section>
 
-  <section class="duo">
+  <section class="duo" id="v-venc">
     <div class="panel">
       <header>
         <h2>Notas por faixa de vencimento</h2>
@@ -704,6 +822,8 @@ tr.det td{background:var(--surface)}
     <span><b>Liquidado.</b> É o valor faturado menos o saldo em aberto &mdash; não a soma da coluna &ldquo;valor pago&rdquo; da planilha, onde vários pagamentos vêm lançados em bloco numa única nota.</span>
     <span><b>O que ficou de fora.</b> Notas canceladas, substituídas, inutilizadas ou recusadas; as notas de remessa da aba de DANFEs, que não geram crédito; e os impostos a pagar, que são obrigação e não recebível.</span>
   </footer>
+  </div>
+ </div>
 </div>
 
 <div id="tip" role="status" aria-live="polite"></div>
@@ -2113,4 +2233,33 @@ if (window.claude && typeof window.claude.use === 'function') {
     }, () => {});
   }).catch(()=>{});
 }
+</script>
+<script>
+/* scroll-spy da lateral: marca a secao visivel. Puramente visual -
+   nao toca em nenhum numero. */
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll(".sidenav a[data-sec]"));
+  if(!links.length) return;
+  var alvos = links.map(function(a){ return document.getElementById(a.dataset.sec); });
+  function marca(){
+    /* escolhe pela posicao real na pagina, nao pela ordem do menu:
+       a lateral lista as secoes numa ordem diferente da do documento. */
+    var corte = 150, melhor = -1, topoMelhor = -Infinity;
+    alvos.forEach(function(el,i){
+      if(!el) return;
+      var t = el.getBoundingClientRect().top;
+      if(t <= corte && t > topoMelhor){ topoMelhor = t; melhor = i; }
+    });
+    if(melhor < 0) melhor = 0;
+    links.forEach(function(a,i){ a.classList.toggle("on", i===melhor); });
+  }
+  var pedido=false;
+  addEventListener("scroll", function(){
+    if(pedido) return; pedido=true;
+    requestAnimationFrame(function(){ pedido=false; marca(); });
+  }, {passive:true});
+  addEventListener("resize", marca, {passive:true});
+  marca();
+  links.forEach(function(a){ a.addEventListener("click", function(){ setTimeout(marca, 60); }); });
+})();
 </script>
