@@ -1,0 +1,2069 @@
+<title>Carteira a Receber Petro House</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xNTAgMCAzMDAgMzkyIj48cG9seWdvbiBwb2ludHM9Ii0xMDAsMCAwLDAgLTUwLDk4IiBmaWxsPSIjRkY4QTcyIi8+PHBvbHlnb24gcG9pbnRzPSIwLDAgMTAwLDAgNTAsOTgiIGZpbGw9IiNGRjhBNzIiLz48cG9seWdvbiBwb2ludHM9Ii0xNTAsOTggLTUwLDk4IC0xMDAsMTk2IiBmaWxsPSIjRkM0QTIxIi8+PHBvbHlnb24gcG9pbnRzPSItNTAsOTggNTAsOTggMCwxOTYiIGZpbGw9IiNGQzRBMjEiLz48cG9seWdvbiBwb2ludHM9IjUwLDk4IDE1MCw5OCAxMDAsMTk2IiBmaWxsPSIjRkM0QTIxIi8+PHBvbHlnb24gcG9pbnRzPSItMTAwLDE5NiAwLDE5NiAtNTAsMjk0IiBmaWxsPSIjRDgyQjAwIi8+PHBvbHlnb24gcG9pbnRzPSIwLDE5NiAxMDAsMTk2IDUwLDI5NCIgZmlsbD0iI0Q4MkIwMCIvPjxwb2x5Z29uIHBvaW50cz0iLTUwLDI5NCA1MCwyOTQgMCwzOTIiIGZpbGw9IiM4RTFBMDAiLz48L3N2Zz4=">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme: light;
+  --plane:#eceff1;
+  --surface:#fbfcfd;
+  --surface-2:#f2f6f8;
+  --ink:#0f171c;
+  --ink-2:#4c5c65;
+  --muted:#77878f;
+  --grid:#dfe5e9;
+  --axis:#c3ccd2;
+  --hair:rgba(15,23,28,.11);
+  --hair-strong:rgba(15,23,28,.20);
+  --accent:#0e5c63;
+  --accent-wash:rgba(14,92,99,.08);
+  --s1:#2a78d6;
+  --s2:#eb6834;
+  --s3:#1baf7a;
+  /* paleta categorica da pizza - validada em OKLab para visao normal,
+     deuteranopia, protanopia e tritanopia: nenhum par abaixo do piso */
+  --p1:#0072B2; --p2:#D55E00; --p3:#009E73; --p4:#E69F00; --p5:#37444c;
+  --good:#0ca30c;
+  --warn:#fab219;
+  --serious:#ec835a;
+  --crit:#d03b3b;
+  --track:#e4eaee;
+  --lift:0 1px 1px rgba(15,23,28,.04), 0 10px 28px -16px rgba(15,23,28,.22);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --plane:#090e11;
+    --surface:#141c21;
+    --surface-2:#1b242a;
+    --ink:#eff5f7;
+    --ink-2:#a4b4bd;
+    --muted:#8496a0;
+    --grid:#243036;
+    --axis:#33424a;
+    --hair:rgba(239,245,247,.12);
+    --hair-strong:rgba(239,245,247,.24);
+    --accent:#54b6ae;
+    --accent-wash:rgba(84,182,174,.12);
+    --s1:#3987e5;
+    --s2:#d95926;
+    --s3:#199e70;
+    --p1:#3a93d1; --p2:#ef7533; --p3:#1fb98a; --p4:#ddc23c; --p5:#c3cdd4;
+    --track:#222d34;
+    --lift:0 1px 1px rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --plane:#090e11;
+  --surface:#141c21;
+  --surface-2:#1b242a;
+  --ink:#eff5f7;
+  --ink-2:#a4b4bd;
+  --muted:#8496a0;
+  --grid:#243036;
+  --axis:#33424a;
+  --hair:rgba(239,245,247,.12);
+  --hair-strong:rgba(239,245,247,.24);
+  --accent:#54b6ae;
+  --accent-wash:rgba(84,182,174,.12);
+  --s1:#3987e5;
+  --s2:#d95926;
+  --s3:#199e70;
+  --p1:#3a93d1; --p2:#ef7533; --p3:#1fb98a; --p4:#ddc23c; --p5:#c3cdd4;
+  --track:#222d34;
+  --lift:0 1px 1px rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.8);
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--plane);
+  color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:14px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 64px;display:flex;flex-direction:column;gap:22px}
+
+/* ---------- header ---------- */
+.masthead{display:flex;flex-direction:column;gap:14px}
+.eyebrow{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--accent);flex:none}
+h1{
+  font-family:Archivo,system-ui,sans-serif;font-weight:700;
+  font-size:clamp(1.85rem,4.2vw,2.6rem);line-height:1.05;letter-spacing:-.025em;
+  margin:0;text-wrap:balance;
+}
+.sub{color:var(--ink-2);max-width:62ch;margin:0}
+.stamp{
+  display:flex;flex-wrap:wrap;gap:6px 20px;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;color:var(--muted);
+  border-top:1px solid var(--hair);padding-top:10px;
+}
+.stamp b{color:var(--ink-2);font-weight:500}
+
+/* ---------- hero + kpis ---------- */
+.topgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.35fr);gap:18px;align-items:stretch}
+@media (max-width:860px){.topgrid{grid-template-columns:1fr}}
+
+.hero{
+  background:var(--surface);border-radius:4px;box-shadow:var(--lift);
+  padding:22px 24px;display:flex;flex-direction:column;gap:4px;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
+.hero .lbl{font-family:Archivo,system-ui,sans-serif;font-weight:700;font-size:17px;letter-spacing:-.01em;color:var(--ink-2);line-height:1.15;margin-bottom:2px}
+.hero .fig{
+  font-family:Archivo,system-ui,sans-serif;font-weight:700;
+  font-size:clamp(2.4rem,5.4vw,3.35rem);line-height:1;letter-spacing:-.03em;margin:6px 0 2px;
+}
+.hero .fig small{font-size:.42em;font-weight:600;color:var(--ink-2);letter-spacing:0;margin-right:.3em;vertical-align:.34em}
+.hero .split{display:flex;gap:22px;margin-top:12px;padding-top:12px;border-top:1px solid var(--hair);flex-wrap:wrap}
+.hero .split div{display:flex;flex-direction:column;gap:1px}
+.hero .split .k{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:6px}
+.hero .split .v{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:16px;font-variant-numeric:tabular-nums}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--hair);border-radius:4px;overflow:hidden;box-shadow:var(--lift)}
+@media (max-width:520px){.kpis{grid-template-columns:1fr}}
+.kpi{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:2px;min-height:96px;justify-content:center}
+.kpi .k{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.kpi .v{font-family:Archivo,system-ui,sans-serif;font-weight:600;font-size:22px;letter-spacing:-.015em;line-height:1.15}
+.kpi .n{font-size:11.5px;color:var(--ink-2)}
+.kpi .n em{font-style:normal;font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+
+/* ---------- panels ---------- */
+.panel{background:var(--surface);border-radius:4px;box-shadow:var(--lift);padding:20px 22px 22px;display:flex;flex-direction:column}
+.panel > header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.panel h2{
+  font-family:Archivo,system-ui,sans-serif;font-weight:700;font-size:19px;letter-spacing:-.015em;margin:0;
+}
+#sec-tit > header h2, #sec-md > header h2{font-size:22px}
+.panel .note{font-size:11.5px;color:var(--muted)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:860px){.duo{grid-template-columns:1fr}}
+
+/* ---------- horizontal bars ---------- */
+.hbars{display:flex;flex-direction:column;gap:11px;margin-bottom:14px}
+.hbar{display:grid;grid-template-columns:minmax(84px,auto) minmax(0,1fr) auto;align-items:center;gap:12px;cursor:default}
+.hbar .cat{font-size:12px;color:var(--ink-2);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.hbar .cat span.t{overflow:hidden;text-overflow:ellipsis;max-width:14ch}
+.hbar .track{background:var(--track);height:14px;border-radius:2px;position:relative}
+.hbar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:2px 4px 4px 2px;min-width:3px;transition:filter .12s}
+.hbar:hover .fill{filter:brightness(1.08)}
+.hbar .val{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.hbar .cnt{color:var(--muted);font-weight:400;font-size:11px}
+.axnote{margin-top:auto;padding-top:10px;border-top:1px solid var(--hair);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace}
+
+/* ---------- svg chart ---------- */
+.chartbox{width:100%;overflow-x:auto}
+svg.chart{display:block;width:100%;height:auto;min-width:520px}
+svg.chart text{font-family:"IBM Plex Sans",sans-serif}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-2);margin-top:12px}
+.legend i{display:inline-flex;align-items:center;gap:7px;font-style:normal}
+.legend .sw{width:10px;height:10px;border-radius:2px}
+
+/* ---------- advisory ---------- */
+.advisory{
+  background:var(--surface);border-radius:4px;box-shadow:var(--lift);
+  padding:18px 22px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;
+  border-left:3px solid var(--crit);
+}
+@media (max-width:700px){.advisory{grid-template-columns:1fr;gap:12px}}
+.advisory .tag{
+  font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink);background:rgba(208,59,59,.14);padding:5px 9px;border-radius:3px;white-space:nowrap;
+}
+.advisory p{margin:0;font-size:12.5px;color:var(--ink-2);max-width:66ch}
+.advisory p strong{color:var(--ink);font-weight:600}
+.advisory .amt{font-family:Archivo,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.02em;white-space:nowrap}
+
+/* ---------- filters + table ---------- */
+.filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.chips{display:flex;gap:0;border:1px solid var(--hair-strong);border-radius:3px;overflow:hidden}
+.chip{
+  appearance:none;border:0;background:transparent;color:var(--ink-2);
+  font-family:inherit;font-size:12px;font-weight:500;padding:6px 13px;cursor:pointer;
+  border-right:1px solid var(--hair);
+}
+.chip:last-child{border-right:0}
+.chip:hover{background:var(--surface-2)}
+.chip[aria-pressed="true"]{background:var(--accent-wash);color:var(--accent);font-weight:600;box-shadow:inset 0 -2px 0 var(--accent)}
+.chip:focus-visible,select:focus-visible,th button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+select{
+  font-family:inherit;font-size:12px;color:var(--ink);background:var(--surface);
+  border:1px solid var(--hair-strong);border-radius:3px;padding:6px 9px;
+}
+.tblwrap{overflow-x:auto;margin:0 -22px;padding:0 22px}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:12.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--hair)}
+thead th{
+  font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;
+  border-bottom:1px solid var(--hair-strong);padding:0;
+}
+thead th button{
+  appearance:none;background:transparent;border:0;font:inherit;color:inherit;letter-spacing:inherit;
+  text-transform:inherit;padding:9px 10px;cursor:pointer;width:100%;text-align:inherit;
+}
+thead th button:hover{color:var(--ink)}
+thead th.r,td.r{text-align:right}
+thead th.r button{text-align:right}
+tbody tr:hover{background:var(--surface-2)}
+td.num,td.r{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+td.cli{font-weight:500}
+td.sub{color:var(--muted);font-size:11.5px}
+.state{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.state .dot{box-shadow:0 0 0 2px var(--surface)}
+tfoot td{border-bottom:0;border-top:1px solid var(--hair-strong);font-weight:600;padding-top:11px}
+.empty{padding:26px 10px;color:var(--muted);font-size:12.5px}
+
+/* ---------- tooltip ---------- */
+#tip{
+  position:fixed;z-index:50;pointer-events:none;opacity:0;transition:opacity .1s;
+  background:var(--ink);color:var(--plane);border-radius:3px;padding:8px 10px;
+  font-size:11.5px;line-height:1.45;box-shadow:0 6px 20px -6px rgba(0,0,0,.5);max-width:240px;
+}
+#tip .tt{font-weight:600;margin-bottom:2px}
+#tip .tr{display:flex;justify-content:space-between;gap:14px;font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+#tip .tr span:first-child{opacity:.75}
+
+footer.meth{
+  border-top:1px solid var(--hair);padding-top:16px;font-size:11.5px;color:var(--muted);
+  display:flex;flex-direction:column;gap:6px;
+}
+footer.meth b{color:var(--ink-2);font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.pizza{display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding:4px 0 2px}
+.pizza svg{width:154px;height:154px;flex:0 0 auto}
+.pizza .fatia{cursor:default;transition:opacity .12s}
+.pizza .fatia:hover{opacity:.82}
+.pielist{list-style:none;margin:0;padding:0;flex:1 1 280px;min-width:240px}
+.pielist li{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:12.5px;border-bottom:1px solid var(--grid)}
+.pielist li:last-child{border-bottom:0}
+.pielist .nm{flex:1;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pielist .vl{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.pielist .pc{font-variant-numeric:tabular-nums;color:var(--muted);width:46px;text-align:right}
+.pielist .vazio{color:var(--muted);border:0}
+@media (max-width:520px){ .pizza{gap:14px} .pizza svg{width:128px;height:128px} }.abas{margin:2px 0 12px}
+.virmes{margin:0 0 14px}
+.virhd{display:flex;align-items:baseline;gap:10px;padding:0 0 6px;border-bottom:2px solid var(--grid)}
+.virhd b{font-size:14px;color:var(--ink);text-transform:capitalize}
+.virhd span{font-size:11.5px;color:var(--muted);flex:1}
+.virhd em{font-style:normal;font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
+.virlist{list-style:none;margin:0;padding:0}
+.virlist li{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:12.5px;border-bottom:1px solid var(--grid)}
+.virlist li:last-child{border-bottom:0}
+.virlist .d{font-variant-numeric:tabular-nums;color:var(--muted);width:76px;flex:0 0 auto}
+.virlist .nm{flex:1;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.virlist .vl{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.virvazio{font-size:12.5px;color:var(--muted);padding:8px 0}
+@media (max-width:520px){ .virlist .d{width:62px} .virlist li{font-size:12px} }.cchd,.cclist li{display:flex;align-items:center;gap:10px;font-size:12.5px}
+.cchd{padding:0 0 6px;border-bottom:2px solid var(--grid);color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+.cclist{list-style:none;margin:0;padding:0}
+.cclist li{padding:5px 0;border-bottom:1px solid var(--grid)}
+.cclist li:last-child{border-bottom:0}
+.cchd .cc,.cclist .cc{flex:0 0 220px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cchd .bar,.cclist .bar{flex:1 1 auto;min-width:40px}
+.cclist .bar{height:8px;background:var(--track);border-radius:4px;overflow:hidden}
+.cclist .bar i{display:block;height:100%;background:var(--s1);border-radius:4px}
+.cchd .qt,.cclist .qt{flex:0 0 44px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.cchd .fa,.cclist .fa{flex:0 0 118px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.cchd .ab,.cclist .ab{flex:0 0 118px;text-align:right;font-variant-numeric:tabular-nums;color:var(--s2)}
+.ccsem{margin-top:10px;font-size:12px;color:var(--muted)}
+@media (max-width:620px){ .cchd .bar,.cclist .bar{display:none} .cchd .cc,.cclist .cc{flex:1 1 auto} }</style>
+<style>
+/* ---------- barra de sincronizacao ---------- */
+.stamp{
+  display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;color:var(--muted);
+  border-top:1px solid var(--hair);padding-top:10px;
+}
+.stamp .facts{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline}
+.stamp b{color:var(--ink-2);font-weight:500}
+.syncwrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.syncstate{display:flex;align-items:center;gap:8px;font-family:"IBM Plex Sans",sans-serif;font-size:11.5px}
+.syncstate .led{width:7px;height:7px;border-radius:50%;flex:none;background:var(--muted)}
+.syncstate[data-s="fresh"] .led{background:var(--good)}
+.syncstate[data-s="busy"]  .led{background:var(--warn)}
+.syncstate[data-s="err"]   .led{background:var(--crit)}
+.syncstate .txt{color:var(--ink-2);max-width:34ch}
+.syncstate .txt em{font-style:normal;color:var(--muted)}
+.btn-sync{
+  appearance:none;cursor:pointer;font-family:"IBM Plex Sans",sans-serif;font-size:12.5px;font-weight:600;
+  color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:3px;
+  padding:8px 15px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+  transition:filter .12s;
+}
+.btn-sync:hover:not(:disabled){filter:brightness(1.12)}
+.btn-sync:disabled{opacity:.55;cursor:progress}
+.btn-sync:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn-sync svg{width:14px;height:14px;flex:none}
+.btn-sync[data-busy="1"] svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.btn-sync[data-busy="1"] svg{animation:none}}
+/* o painel se atualiza sozinho; o disparo manual e secundario */
+.btn-quiet{
+  appearance:none;cursor:pointer;font-family:"IBM Plex Sans",sans-serif;font-size:11.5px;font-weight:500;
+  color:var(--muted);background:transparent;border:0;padding:2px 0;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  border-bottom:1px solid transparent;
+}
+.btn-quiet:hover:not(:disabled){color:var(--ink-2);border-bottom-color:var(--ink-2)}
+.btn-quiet:disabled{opacity:.55;cursor:progress}
+.btn-quiet:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn-quiet svg{width:12px;height:12px;flex:none}
+.btn-quiet[data-busy="1"] svg{animation:spin 1s linear infinite}
+@media (prefers-reduced-motion:reduce){.btn-quiet[data-busy="1"] svg{animation:none}}
+.syncstate .txt{color:var(--ink);font-weight:500;max-width:40ch}
+/* pedidos a faturar (monday) */
+.mdhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:2px}
+.mdtot{font-family:Archivo,system-ui,sans-serif;font-weight:700;font-size:26px;letter-spacing:-.02em;color:var(--accent)}
+.mdsub{font-size:11.5px;color:var(--muted)}
+tr.grp td{
+  background:var(--surface-2);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+  font-weight:600;color:var(--ink-2);padding:7px 10px;border-bottom:1px solid var(--hair);
+}
+tr.grp td .gv{float:right;font-family:"IBM Plex Mono",monospace;letter-spacing:0;text-transform:none;color:var(--ink)}
+.mdempty{padding:22px 10px;color:var(--muted);font-size:12.5px}
+#sec-md thead th{white-space:nowrap}
+#sec-md thead th button,#sec-md thead th{padding-left:16px}
+#sec-md thead th:first-child{padding-left:10px}
+#sec-md tbody td{padding-left:16px}
+#sec-md tbody td:first-child{padding-left:10px}
+#sec-md tr.grp td{padding-left:10px}
+.mdstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--hair);
+  border:1px solid var(--hair);border-radius:3px;overflow:hidden;margin-bottom:16px}
+@media (max-width:640px){.mdstats{grid-template-columns:1fr}}
+.mdstat{background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.mdstat .k{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  font-weight:600;display:flex;align-items:center;gap:7px}
+.mdstat .v{font-family:Archivo,system-ui,sans-serif;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.mdstat .n{font-size:11px;color:var(--muted)}
+.mdstat.tot{background:var(--surface-2)}
+.mdstat.tot .v{color:var(--accent)}
+.st{display:inline-block;font-size:9.5px;font-weight:600;letter-spacing:.04em;padding:2px 6px;
+  border-radius:2px;white-space:nowrap;color:var(--ink)}
+.st-aprov{background:rgba(42,120,214,.16)}
+.st-prev {background:rgba(119,135,143,.18)}
+.st-lib  {background:rgba(12,163,12,.16)}
+.st-rep  {background:rgba(208,59,59,.16)}
+.st-out  {background:rgba(250,178,25,.18)}
+.semvalor{color:var(--muted);font-style:italic;font-size:11px}
+tr.vazio td{color:var(--muted);font-size:11.5px;font-style:italic;padding:7px 10px}
+/* grupos de cliente recolhiveis */
+tr.cligrp{cursor:pointer}
+tr.cligrp td{
+  background:var(--surface-2);font-size:12px;font-weight:600;color:var(--ink);
+  padding:9px 10px;border-bottom:1px solid var(--hair);user-select:none;
+}
+tr.cligrp:hover td{background:var(--accent-wash)}
+tr.cligrp .tw{display:inline-block;width:11px;color:var(--muted);font-size:10px;transition:transform .12s}
+tr.cligrp[aria-expanded="true"] .tw{transform:rotate(90deg);color:var(--accent)}
+tr.cligrp .qt{color:var(--muted);font-weight:400;font-size:11px;margin-left:8px}
+tr.cligrp .gv{float:right;font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;color:var(--ink)}
+tr.cligrp .venc{color:var(--crit);font-weight:600;margin-right:12px;font-size:11px}
+tr.cligrp .aprv{color:var(--s1);font-weight:600;margin-right:12px;font-size:11px}
+tr.det td{background:var(--surface)}
+.avisos{
+  background:var(--surface);border-left:3px solid var(--warn);border-radius:4px;box-shadow:var(--lift);
+  padding:14px 18px;font-size:12px;color:var(--ink-2);
+}
+.avisos b{color:var(--ink)}
+.avisos ul{margin:6px 0 0;padding-left:18px}
+.avisos li{margin:2px 0}
+/* cabecalho de bloco: separa "notas emitidas" de "pedidos a faturar" */
+.blococab{display:flex;flex-direction:column;gap:3px;margin:6px 0 2px}
+.blococab .n{
+  font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:9px;
+}
+.blococab .n::before{content:"";width:22px;height:2px;background:var(--accent);flex:none}
+.blococab .t{
+  font-family:Archivo,system-ui,sans-serif;font-weight:700;font-size:clamp(1.5rem,3.4vw,1.75rem);
+  letter-spacing:-.025em;color:var(--ink);line-height:1.1;
+}
+.blococab .d{font-size:12.5px;color:var(--ink-2);max-width:74ch}
+.divisor{border:0;border-top:1px solid var(--hair-strong);margin:34px 0 0}
+.axnote .tt{font-family:"IBM Plex Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+@media (prefers-reduced-motion:reduce){tr.cligrp .tw{transition:none}}
+.pill{
+  display:inline-block;font-size:10px;font-weight:600;letter-spacing:.04em;padding:2px 7px;border-radius:2px;
+  background:rgba(42,120,214,.13);color:var(--ink);white-space:nowrap;
+}
+.lnk{
+  font-family:"IBM Plex Sans",sans-serif;font-size:11.5px;color:var(--accent);
+  text-decoration:none;border-bottom:1px solid transparent;white-space:nowrap;
+}
+.lnk:hover{border-bottom-color:var(--accent)}
+.lnk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lnk.sec{color:var(--muted)}
+.lnk.sec:hover{color:var(--ink-2);border-bottom-color:var(--ink-2)}
+.brandrow{display:flex;align-items:center;gap:11px}
+.brand{width:24px;height:auto;flex:none;display:block}
+.brandrow .eyebrow::before{display:none}
+@media (max-width:520px){.brand{width:20px}}
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="brandrow">
+      <svg class="brand" viewBox="-150 0 300 392" role="img" aria-label="Petro House"><polygon points="-100,0 0,0 -50,98" fill="#FF8A72"/><polygon points="0,0 100,0 50,98" fill="#FF8A72"/><polygon points="-150,98 -50,98 -100,196" fill="#FC4A21"/><polygon points="-50,98 50,98 0,196" fill="#FC4A21"/><polygon points="50,98 150,98 100,196" fill="#FC4A21"/><polygon points="-100,196 0,196 -50,294" fill="#D82B00"/><polygon points="0,196 100,196 50,294" fill="#D82B00"/><polygon points="-50,294 50,294 0,392" fill="#8E1A00"/></svg>
+      <div class="eyebrow">Petro House &middot; Apoio à Extração de Petróleo &middot; <span id="hd-base">Base 03/09/2026</span></div>
+    </div>
+    <h1>Carteira a Receber</h1>
+    <p class="sub" id="hd-sub">Consolidação das notas de serviço, faturas de locação e vendas emitidas entre set/2025 e ago/2026. Canceladas, substituídas, inutilizadas e notas de remessa ficam fora do saldo.</p>
+    <div class="stamp">
+      <div class="facts">
+        <span>Fonte: <b id="st-src">PLANILHA PETRO &mdash; FINANCEIRO ATUAL.xlsx <span style="color:var(--accent)">&middot; SharePoint</span></b></span>
+        <span>Títulos válidos: <b id="st-n">—</b></span>
+        <span>Em aberto: <b id="st-o">—</b></span>
+      </div>
+      <div class="syncwrap">
+        <div class="syncstate" id="sync-state" data-s="idle">
+          <i class="led"></i>
+          <span class="txt" id="sync-txt">Atualização automática</span>
+        </div>
+        <button class="btn-quiet" id="btn-sync" type="button" title="Abre o seletor de arquivo. Aponte para a pasta Intranet - Liliane.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path>
+          </svg>
+          atualizar agora (pede o arquivo)
+        </button>
+        <input type="file" id="file-in" accept=".xlsx,.xlsm,.xls" hidden>
+        <a class="lnk" id="lnk-sp" href="https://petrohousebr.sharepoint.com/:x:/r/sites/intranet/_layouts/15/Doc.aspx?sourcedoc=%7BB66EC6E4-140A-4421-9CB7-F83ACA1716F3%7D&amp;file=PLANILHA%20PETRO%20-%20FINANCEIRO%20ATUAL.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">Abrir no SharePoint</a>
+        <a class="lnk sec" id="btn-trocar" href="#" hidden>trocar arquivo</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="blococab">
+    <span class="n">Bloco 1 &middot; planilha de faturamento</span>
+    <span class="t">Notas emitidas</span>
+    <span class="d">Notas fiscais e faturas <b>já emitidas</b> e ainda não recebidas. É este o valor que a empresa tem a receber hoje.</span>
+  </div>
+
+  <section class="topgrid">
+    <div class="hero">
+      <div class="lbl">Total em aberto</div>
+      <div class="fig"><small>R$</small><span id="hero-total">—</span></div>
+      <div class="split">
+        <div>
+          <div class="k"><i class="dot" style="background:var(--crit)"></i>Vencido</div>
+          <div class="v" id="hero-venc">—</div>
+        </div>
+        <div>
+          <div class="k"><i class="dot" style="background:var(--s1)"></i>A vencer</div>
+          <div class="v" id="hero-avencer">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="k" id="k-30k">Vence até o fim do mês</div>
+        <div class="v" id="k-30">—</div>
+        <div class="n"><em id="k-30n">—</em> títulos &middot; <span id="k-30d">—</span></div>
+      </div>
+      <div class="kpi">
+        <div class="k">Vencido há mais de 30 dias</div>
+        <div class="v" id="k-60">—</div>
+        <div class="n"><em id="k-60n">—</em> títulos &middot; cobrança prioritária</div>
+      </div>
+      <div class="kpi">
+        <div class="k">Liquidado em 2026</div>
+        <div class="v" id="k-rec">—</div>
+        <div class="n"><em id="k-recn">—</em> de <em id="k-recd">—</em> notas &middot; <span id="k-recp">—</span></div>
+      </div>
+      <div class="kpi">
+        <div class="k">Índice de liquidação</div>
+        <div class="v" id="k-pct">—</div>
+        <div class="n">do emitido no período já recebido</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divisor">
+
+  <div class="blococab">
+    <span class="n">Bloco 2 &middot; quadro do Monday &middot; outra fonte</span>
+    <span class="d">Medições <b>ainda não faturadas</b>, aguardando aprovação do cliente. <b>Não somam com o bloco 1</b> &mdash; entram lá quando virarem nota.</span>
+  </div>
+
+  <section class="panel" id="sec-md">
+    <header>
+      <h2>Pedidos a faturar</h2>
+      <span class="note" id="md-note">—</span>
+      <span class="note" id="md-sync-note" style="margin-left:auto"></span>
+      <button class="btn-quiet" id="btn-md" type="button" style="margin-left:10px" title="Abre o seletor de arquivo. No Monday: menu ••• do quadro ▸ Exportar quadro para Excel.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path>
+        </svg>
+        atualizar pedidos (pede o arquivo)
+      </button>
+      <input type="file" id="md-file" accept=".xlsx,.xlsm,.xls,.csv" hidden>
+    </header>
+    <div class="mdstats">
+      <div class="mdstat">
+        <div class="k"><i class="dot" style="background:var(--s1)"></i>Em aprovação</div>
+        <div class="v" id="md-aprov">—</div>
+        <div class="n" id="md-aprov-n">—</div>
+      </div>
+      <div class="mdstat">
+        <div class="k"><i class="dot" style="background:var(--muted)"></i>Previsão de faturamento</div>
+        <div class="v" id="md-prev">—</div>
+        <div class="n" id="md-prev-n">—</div>
+      </div>
+      <div class="mdstat tot">
+        <div class="k">Total no quadro</div>
+        <div class="v" id="md-tot">—</div>
+        <div class="n">ainda não faturado &middot; não entra no saldo a receber</div>
+      </div>
+    </div>    <div class="filters">
+      <div class="chips" role="group" aria-label="Filtrar pedidos por situação">
+        <button class="chip" data-f="todos" aria-pressed="true">Todos</button>
+        <button class="chip" data-f="aprov" aria-pressed="false">Em aprovação</button>
+        <button class="chip" data-f="prev" aria-pressed="false">Previsão</button>
+      </div>
+      <select id="md-emp" aria-label="Filtrar por empresa"><option value="">Todas as empresas</option></select>
+    </div>
+    <div class="tblwrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Descrição</th>
+            <th>BM/RM/FRS</th>
+            <th>Período de medição</th>
+            <th>Situação</th>
+            <th class="r">Valor</th>
+            <th>Prev. recebimento</th>
+          </tr>
+        </thead>
+        <tbody id="md-body"></tbody>
+      </table>
+    </div>
+    <div class="axnote"><span id="md-foot">—</span><span id="md-when">—</span></div>
+  </section>
+
+  <section class="duo">
+    <div class="panel">
+      <header>
+        <h2>Notas por faixa de vencimento</h2>
+        <span class="note">dias corridos após o vencimento</span>
+      </header>
+      <div class="hbars" id="aging"></div>
+      <div class="axnote"><span class="tt">Total</span><span id="aging-max">—</span></div>
+    </div>
+
+    <div class="panel">
+      <header>
+        <h2>Notas emitidas por cliente</h2>
+        <span class="note">grupo econômico</span>
+      </header>
+      <div class="hbars" id="bycli"></div>
+      <div class="axnote"><span class="tt">Total</span><span id="bycli-max">—</span></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <header>
+      <h2>Recebimentos por mês</h2>
+      <span class="note" id="mo-note">2026 e 2027, em milhões de reais</span>
+    </header>
+    <div class="chips abas" role="group" aria-label="Escolher o período">
+      <button class="chip" data-aba="ano" aria-pressed="true">Gráfico</button>
+      <button class="chip" data-aba="vir" aria-pressed="false">Dez/26 · Jan/27 · Fev/27</button>
+      <button class="chip" data-aba="cc" aria-pressed="false">Centro de custo</button>
+    </div>
+    <div id="aba-ano">
+      <div class="chartbox"><svg class="chart" id="monthly" viewBox="0 0 940 320" role="img" aria-label="Faturamento mensal de 2026 separado entre valores recebidos, em aberto e pedidos a faturar"></svg></div>
+      <div class="legend">
+        <i><span class="sw" style="background:var(--s1)"></span>Recebido <span style="color:var(--muted)">(pela data de pagamento)</span></i>
+        <i><span class="sw" style="background:var(--s2)"></span>Em aberto <span style="color:var(--muted)">(pelo vencimento)</span></i>
+        <i><span class="sw" style="background:var(--s3)"></span>Pedidos a faturar <span style="color:var(--muted)">(possível pagamento, pela previsão de recebimento)</span></i>
+      </div>
+    </div>
+    <div id="aba-vir" hidden>
+      <div id="vir-body"></div>
+    </div>
+    <div id="aba-cc" hidden>
+      <div id="cc-body"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="sec-pizza">
+    <header>
+      <h2>Recebido por empresa</h2>
+      <span class="note">total já recebido, desde a primeira nota</span>
+    </header>
+    <div class="pizza">
+      <svg id="pie" viewBox="0 0 160 160" role="img" aria-label="Participação de cada empresa no total já recebido"></svg>
+      <ul class="pielist" id="pie-list"></ul>
+    </div>
+    <div class="axnote"><span class="tt">Total recebido</span><span id="pie-tot">—</span></div>
+  </section>
+
+  <section class="advisory">
+    <span class="tag">Fora do saldo</span>
+    <p><strong>Seacrest &mdash; recuperação judicial.</strong> Crédito de <strong id="adv-tot">—</strong>, dos quais <strong id="adv-pago">—</strong> já foram recebidos em parcelas mensais. O saldo remanescente segue o plano de recuperação e não está somado à carteira acima; com ele, a exposição total chega a <strong id="adv-total">—</strong>.</p>
+    <span class="amt" id="adv-amt">—</span>
+  </section>
+
+  <section class="panel" id="sec-tit">
+    <header>
+      <h2>Títulos em aberto</h2>
+      <span class="note" id="tbl-count">—</span>
+    </header>
+    <div class="filters">
+      <div class="chips" role="group" aria-label="Filtrar por situação">
+        <button class="chip" data-f="todos" aria-pressed="true">Todos</button>
+        <button class="chip" data-f="vencido" aria-pressed="false">Vencidos</button>
+        <button class="chip" data-f="avencer" aria-pressed="false">A vencer</button>
+      </div>
+      <select id="fgrupo" aria-label="Filtrar por cliente"><option value="">Todos os clientes</option></select>
+      <select id="fmes" aria-label="Filtrar por mês de vencimento"><option value="">Todos os meses</option></select>
+    </div>
+    <div class="tblwrap">
+      <table>
+        <thead>
+          <tr>
+            <th><button data-s="venc">Vencimento</button></th>
+            <th><button data-s="venc">Mês</button></th>
+            <th><button data-s="dias">Situação</button></th>
+            <th><button data-s="grupo">Cliente</button></th>
+            <th><button data-s="num">Documento</button></th>
+            <th class="r"><button data-s="aberto">Valor em aberto</button></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+        <tfoot><tr><td colspan="5">Total filtrado</td><td class="r" id="tfoot">—</td></tr></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section class="avisos" id="avisos" hidden></section>
+
+  <footer class="meth">
+    <span><b>Atualização automática.</b> Este painel é atualizado sozinho de segunda a sexta, às 8h e às 14h, por uma tarefa que roda no computador da Liliane: ela lê a <i>PLANILHA PETRO - FINANCEIRO ATUAL.xlsx</i> na biblioteca do SharePoint sincronizada em <i>Intranet - Liliane</i>, reaplica os critérios abaixo e grava o resultado aqui. A planilha nunca é alterada, apenas lida. A tarefa só roda com o aplicativo aberto; se ele estiver fechado no horário, ela roda na abertura seguinte.</span>
+    <span><b>O botão Sincronizar.</b> Serve para uma atualização sob demanda, fora dos horários acima. Ele abre o seletor de arquivo <b>toda vez</b>: o navegador não permite que uma página guarde a referência de um arquivo do disco nem o leia sozinha, então o arquivo precisa ser apontado a cada uso. Aponte para a pasta sincronizada <i>Intranet - Liliane</i>, não para a cópia em Downloads, que fica defasada.</span>
+    <span><b>Pedidos a faturar.</b> Vêm do quadro <i>Pedidos a Faturar</i> do Monday e são uma fonte separada: representam medições ainda não faturadas, aguardando aprovação do cliente. <b>Não são somados ao saldo a receber</b> &mdash; entrarão nele quando virarem nota. Os dois blocos são atualizados juntos, mas nunca se misturam.</span>
+    <span><b>Como o saldo foi apurado.</b> Um título entra como recebido quando há data de pagamento, valor pago ou status iniciando em &ldquo;PAG&rdquo;. Nas notas de serviço o valor considerado é o líquido, já descontadas as retenções (INSS, IR, CSLL, PIS, COFINS, ISS); nas faturas de locação e vendas, o valor de face.</span>
+    <span><b>Liquidado.</b> É o valor faturado menos o saldo em aberto &mdash; não a soma da coluna &ldquo;valor pago&rdquo; da planilha, onde vários pagamentos vêm lançados em bloco numa única nota.</span>
+    <span><b>O que ficou de fora.</b> Notas canceladas, substituídas, inutilizadas ou recusadas; as notas de remessa da aba de DANFEs, que não geram crédito; e os impostos a pagar, que são obrigação e não recebível.</span>
+  </footer>
+</div>
+
+<div id="tip" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const SNAPSHOT = {"cols":["origem","emissao","venc","cliente","grupo","num","valor","recebido","aberto","situacao","dias","faixa","dtpago","cc"],"rows":[["NFS-e Servico/Locacao","2025-09-02","2025-11-02","PRIO BRAVO LTDA","PRIO","442",129591.31,127457.36,0,"RECEBIDO",401,"+90 dias","2025-10-15",""],["NFS-e Servico/Locacao","2025-09-04","2025-11-04","PRIO BRAVO LTDA","PRIO","443",559106.4,543600.51,0,"RECEBIDO",399,"+90 dias","2025-10-02",""],["NFS-e Servico/Locacao","2025-09-04","2025-11-04","PRIO BRAVO LTDA","PRIO","444",66245.38,66245.37,0,"RECEBIDO",399,"+90 dias","2025-10-30",""],["NFS-e Servico/Locacao","2025-09-04","2025-11-04","PRIO BRAVO LTDA","PRIO","445",58879.41,58879.41,0,"RECEBIDO",399,"+90 dias","2025-10-30",""],["NFS-e Servico/Locacao","2025-09-04","2025-11-04","PRIO BRAVO LTDA","PRIO","446",57208.14,57208.15,0,"RECEBIDO",399,"+90 dias","2025-10-30",""],["NFS-e Servico/Locacao","2025-09-04","2025-11-04","PRIO BRAVO LTDA","PRIO","447",103574.04,103574.04,0,"RECEBIDO",399,"+90 dias","2025-10-30",""],["NFS-e Servico/Locacao","2025-09-04","2025-11-04","PRIO BRAVO LTDA","PRIO","448",60941.37,60941.37,0,"RECEBIDO",399,"+90 dias","2025-10-30",""],["NFS-e Servico/Locacao","2025-09-04","2025-11-04","PRIO BRAVO LTDA","PRIO","452",515420.31,515420.3,0,"RECEBIDO",399,"+90 dias","2025-12-18",""],["NFS-e Servico/Locacao","2025-09-04","2025-11-04","PRIO BRAVO LTDA","PRIO","453",518797.99,518797.99,0,"RECEBIDO",399,"+90 dias","2025-12-18",""],["NFS-e Servico/Locacao","2025-09-04","2025-11-04","PRIO BRAVO LTDA","PRIO","454",499844.33,499844.33,0,"RECEBIDO",399,"+90 dias","2025-12-18",""],["NFS-e Servico/Locacao","2025-09-08","2025-12-08","PETROBRAS MCI","Petrobras","458",23254.15,27696.01,0,"RECEBIDO",365,"+90 dias","2025-09-30",""],["NFS-e Servico/Locacao","2025-09-08","2025-12-08","PETROBRAS MCI","Petrobras","459",5813.54,5813.54,0,"RECEBIDO",365,"+90 dias","2025-09-30",""],["NFS-e Servico/Locacao","2025-09-08","2025-10-08","PETROBRÁS FLUIDO","Petrobras","460",39124.41,46001.66,0,"RECEBIDO",426,"+90 dias","2025-09-25",""],["NFS-e Servico/Locacao","2025-09-08","2025-10-08","PETROBRÁS FLUIDO","Petrobras","461",89230.9,104915.82,0,"RECEBIDO",426,"+90 dias","2025-09-25",""],["NFS-e Servico/Locacao","2025-09-08","2025-10-08","PETROBRÁS FLUIDO","Petrobras","462",35639.45,41904.12,0,"RECEBIDO",426,"+90 dias","2025-09-25",""],["NFS-e Servico/Locacao","2025-09-08","2025-10-08","TRANSPETRO","Transpetro","463",64261.95,64261.95,0,"RECEBIDO",426,"+90 dias","2025-09-29",""],["NFS-e Servico/Locacao","2025-09-10","2025-09-30","3R PETROLEUM","3R Petroleum / Brava","464",703423.09,703423.09,0,"RECEBIDO",434,"+90 dias","2025-10-17",""],["NFS-e Servico/Locacao","2025-09-10","2025-09-30","3R PETROLEUM","3R Petroleum / Brava","465",194829.15,194829.15,0,"RECEBIDO",434,"+90 dias","2025-10-24",""],["NFS-e Servico/Locacao","2025-09-10","2025-09-30","3R PETROLEUM","3R Petroleum / Brava","466",517681.22,517681.23,0,"RECEBIDO",434,"+90 dias","2025-10-17",""],["NFS-e Servico/Locacao","2025-10-06","2025-12-05","PRIO FORTE S.A. PO: 45000114510 MED 4122656","PRIO","470",60060.62,58811.36,0,"RECEBIDO",368,"+90 dias","2025-11-11",""],["NFS-e Servico/Locacao","2025-10-07","2025-11-18","3R PETROLEUM NF COMPLEMENTAR AOS BMS 014 E 015","3R Petroleum / Brava","479",168982.71,168982.72,0,"RECEBIDO",385,"+90 dias","2025-11-18",""],["NFS-e Servico/Locacao","2025-10-07","2025-12-08","PETROBRAS RM 15 CONT 4600681489","Petrobras","480",100082.89,100082.89,0,"RECEBIDO",365,"+90 dias","2025-10-30",""],["NFS-e Servico/Locacao","2025-10-07","2025-12-08","PETROLEO BRASILEIRO S.A. RM 17 CONT 4600681489","Petrobras","482",10830.91,10830.91,0,"RECEBIDO",365,"+90 dias","2025-10-30",""],["NFS-e Servico/Locacao","2025-10-07","2025-10-25","PETROLEO BRASILEIRO S.A. RM 16 CONT 4600681489","Petrobras","484",34784.2,34784.2,0,"RECEBIDO",409,"+90 dias","2025-10-30",""],["NFS-e Servico/Locacao","2025-10-08","2025-12-25","PETROLEO BRASILEIRO S.A. RM 59 FRS 1019401330/1019401328","Petrobras","485",41632.57,39457.35,0,"RECEBIDO",348,"+90 dias","2025-10-30",""],["NFS-e Servico/Locacao","2025-10-23","2025-11-20","3R PETROLEUM S.A.","3R Petroleum / Brava","486",387582.54,387582.54,0,"RECEBIDO",383,"+90 dias","2025-11-18",""],["NFS-e Servico/Locacao","2025-10-23","2025-11-20","3R PETROLEUM S.A.","3R Petroleum / Brava","487",12674.72,12674.72,0,"RECEBIDO",383,"+90 dias","2025-11-18",""],["NFS-e Servico/Locacao","2025-10-24","2025-12-11","TRANSPETRO BA - FRS 1001875083 - SUBSTITUTA 473","Transpetro","489",29151.24,28503.01,0,"RECEBIDO",362,"+90 dias","2025-11-12",""],["NFS-e Servico/Locacao","2025-11-04","2025-11-24","PETROLEO BRASILEIRO S A RM 18","Petrobras","491",116704.29,116704.29,0,"RECEBIDO",379,"+90 dias","2025-11-24",""],["NFS-e Servico/Locacao","2025-11-04","2025-11-18","PETROLEO BRASILEIRO S A RM 61","Petrobras","492",45034.86,91750,0,"RECEBIDO",385,"+90 dias","2025-11-18",""],["NFS-e Servico/Locacao","2025-11-04","2025-11-18","PETROLEO BRASILEIRO S A RM 63","Petrobras","494",2833.91,2833.91,0,"RECEBIDO",385,"+90 dias","2025-11-18",""],["NFS-e Servico/Locacao","2025-11-04","2025-11-18","PETROLEO BRASILEIRO S.A - RM 18","Petrobras","495",2833.91,2833.91,0,"RECEBIDO",385,"+90 dias","2025-11-18",""],["NFS-e Servico/Locacao","2025-11-04","2025-11-18","PETROLEO BRASILEIRO S.A - RM 61","Petrobras","496",43158.93,43158.93,0,"RECEBIDO",385,"+90 dias","2025-11-18",""],["NFS-e Servico/Locacao","2025-11-11","2025-12-20","3 R PETROLEUM - BM024 PO 111202","3R Petroleum / Brava","497",467408.48,467408.48,0,"RECEBIDO",353,"+90 dias","2025-12-20",""],["NFS-e Servico/Locacao","2025-11-11","2025-12-20","3 R PETROLEUM - BM022 PO 111258","3R Petroleum / Brava","498",585051.33,585051.32,0,"RECEBIDO",353,"+90 dias","2025-12-20",""],["NFS-e Servico/Locacao","2025-12-11","2025-08-12","PETROBRAS TRANSPORTE","Petrobras","499",82941.98,82941.99,0,"RECEBIDO",null,"corrigir data","2025-12-08",""],["NFS-e Servico/Locacao","2025-12-03","2026-02-25","PETROLEO BARSILEIRO S.A","Petrobras","502",16900.27,114692.18,0,"RECEBIDO",286,"+90 dias","2025-12-18",""],["NFS-e Servico/Locacao","2025-12-03","2026-02-25","PETROLEO BARSILEIRO S.A","Petrobras","503",104201.45,104201.45,0,"RECEBIDO",286,"+90 dias","2025-12-18",""],["NFS-e Servico/Locacao","2025-12-04","2025-12-25","PETROLEO BARSILEIRO S.A","Petrobras","505",133432.85,132770.16,0,"RECEBIDO",348,"+90 dias","2025-12-26",""],["NFS-e Servico/Locacao","2025-12-04","2026-01-20","3R PETROLEUM OFFSHORE S.A","3R Petroleum / Brava","507",1043847.58,1043847.58,0,"RECEBIDO",322,"+90 dias","2026-01-19",""],["NFS-e Servico/Locacao","2025-12-05","2026-01-20","3R PETROLEUM OFFSHORE S.A","3R Petroleum / Brava","508",280702.78,280702.77,0,"RECEBIDO",322,"+90 dias","2026-01-19",""],["NFS-e Servico/Locacao","2025-12-11","2025-02-11","PETROLEO BARSILEIRO S.A","Petrobras","509",73814.37,73814.37,0,"RECEBIDO",null,"corrigir data","2026-01-07",""],["NFS-e Servico/Locacao","2026-01-08","2026-03-25","PETROLEO BRASILEIRO S.A. - PETROBRAS PTH23211","Petrobras","510",18544.85,18053.44,0,"RECEBIDO",258,"+90 dias","2026-01-20","200302"],["NFS-e Servico/Locacao","2026-01-08","2026-03-25","PETROLEO BRASILEIRO S.A. - PETROBRAS PTH23211","Petrobras","511",49333.11,47999.02,0,"RECEBIDO",258,"+90 dias","2026-01-20","200302"],["NFS-e Servico/Locacao","2026-01-08","2026-02-08","PETROLEO BRASILEIRO S A RM 20","Petrobras","512",126878.23,111111.61,0,"RECEBIDO",303,"+90 dias","2026-01-26","200303"],["NFS-e Servico/Locacao","2026-01-08","2026-02-08","PETROLEO BRASILEIRO S A RM 21","Petrobras","513",66733.9,66733.9,0,"RECEBIDO",303,"+90 dias","2026-01-26","200303"],["NFS-e Servico/Locacao","2026-01-08","2026-02-08","PETROBRAS TRANSPORTE S.A. - TRANSPETRO#2","Transpetro","514",7764.37,7875.85,0,"RECEBIDO",303,"+90 dias","2026-02-02","200202"],["NFS-e Servico/Locacao","2026-01-23","2026-02-20","3R PETROLEUM - PEDIDO 111898","3R Petroleum / Brava","515",689352.63,700549.48,0,"RECEBIDO",291,"+90 dias","2026-02-20","PTH047-0001-25-009"],["NFS-e Servico/Locacao","2026-01-23","2026-02-23","PERENCO - PO 123024719 BM-PTH25188-001","Perenco","516",16352.05,16352.04,0,"RECEBIDO",288,"+90 dias","2026-02-20","201201020201"],["NFS-e Servico/Locacao","2026-01-23","2026-02-23","PERENCO - PO 123024719 BM-PTH25188-002","Perenco","517",16352.05,16352.05,0,"RECEBIDO",288,"+90 dias","2026-02-20","201201020201"],["NFS-e Servico/Locacao","2026-02-05","2026-03-05","3R PETROLEUM OFFSHORE S.A","3R Petroleum / Brava","519",382761.78,382761.78,0,"RECEBIDO",278,"+90 dias","2026-02-23","PTH047-0001-25-011"],["NFS-e Servico/Locacao","2026-02-06","2026-03-08","3R PETROLEUM - PEDIDO 112210","3R Petroleum / Brava","521",1068000,1060200,0,"RECEBIDO",275,"+90 dias","2026-03-06","200501040201"],["NFS-e Servico/Locacao","2026-02-06","2026-03-20","3R PETROLEUM - PEDIDO 112207","3R Petroleum / Brava","522",591510.13,586905.56,0,"RECEBIDO",263,"+90 dias","2026-03-20","PTH047-0001-25-012"],["NFS-e Servico/Locacao","2026-02-06","2026-03-20","3R PETROLEUM - PEDIDO 112206","3R Petroleum / Brava","523",429693.03,426737.47,0,"RECEBIDO",263,"+90 dias","2026-03-20","PTH047-0001-25-010"],["NFS-e Servico/Locacao","2026-02-19","2026-03-19","TRANSPETRO#2 FRS 1001900966","Transpetro","526",96550.21,94492.66,0,"RECEBIDO",264,"+90 dias","2026-03-11","200202"],["NFS-e Servico/Locacao","2026-03-03","2026-04-03","TRANSPETRO#2 FRS 1001904964","Transpetro","528",30598.25,29946.18,0,"RECEBIDO",249,"+90 dias","2026-03-31","200202"],["NFS-e Servico/Locacao","2026-03-04","2026-04-03","PRIO BRAVO LTDA","PRIO","532",698081.85,698081.85,0,"RECEBIDO",249,"+90 dias","2026-04-02","200102030203"],["NFS-e Servico/Locacao","2026-03-04","2026-04-04","PRIO FORTE S.A. PO: 4500137951","PRIO","533",4668298.03,4668298.03,0,"RECEBIDO",248,"+90 dias","2026-04-02","200102040203"],["NFS-e Servico/Locacao","2026-03-10","2026-05-25","PETROLEO BRASILEIRO S.A RM 69","Petrobras","536",4617.27,4617.27,0,"RECEBIDO",197,"+90 dias","2026-03-16","200302"],["NFS-e Servico/Locacao","2026-03-10","2026-05-25","PETROLEO BRASILEIRO S.A RM 70","Petrobras","537",13767.04,13767.04,0,"RECEBIDO",197,"+90 dias","2026-03-16","200302"],["NFS-e Servico/Locacao","2026-03-10","2026-05-26","PETROLEO BRASILEIRO S.A RM 73","Petrobras","540",8622.06,8378.2,0,"RECEBIDO",196,"+90 dias","2026-03-16","200302"],["NFS-e Servico/Locacao","2026-03-16","2026-05-25","PETROLEO BRASILEIRO S.A RM 23","Petrobras","542",1234.95,50121.71,0,"RECEBIDO",197,"+90 dias","2026-04-09","200303"],["NFS-e Servico/Locacao","2026-03-16","2026-05-25","PETROLEO BRASILEIRO S.A RM 24","Petrobras","543",50207.43,50207.43,0,"RECEBIDO",197,"+90 dias","2026-04-09","200303"],["NFS-e Servico/Locacao","2026-03-16","2026-05-25","PETROLEO BRASILEIRO S.A RM 22","Petrobras","544",169014.55,149356.52,0,"RECEBIDO",197,"+90 dias","2026-04-06","200303"],["NFS-e Servico/Locacao","2026-03-19","2026-05-02","PETROLEO BRASILEIRO S.A PETROBRAS","Petrobras","545",54380.19,52847.37,0,"RECEBIDO",220,"+90 dias","2026-03-16","200302"],["NFS-e Servico/Locacao","2026-03-23","2026-04-24","TRIDENT ENERGY DO BRASIL LTDA","Trident Energy","546",128970.41,128970.44,0,"RECEBIDO",228,"+90 dias","2026-04-22","201002"],["NFS-e Servico/Locacao","2026-04-06","2026-04-25","PETROLEO BRASILEIRO S.A RM 25","Petrobras","548",84487.69,84487.69,0,"RECEBIDO",227,"+90 dias","2026-04-24","200303"],["NFS-e Servico/Locacao","2026-04-06","2026-04-25","PETROLEO BRASILEIRO S.A RM 26","Petrobras","549",125587.86,125587.86,0,"RECEBIDO",227,"+90 dias","2026-04-24","200303"],["NFS-e Servico/Locacao","2026-04-06","2026-06-25","PETROLEO BRASILEIRO S.A RM 75","Petrobras","551",42964.22,42964.23,0,"RECEBIDO",166,"+90 dias","2026-06-25","PTH23211"],["NFS-e Servico/Locacao","2026-04-06","2026-05-05","PRIO BRAVO LTDA","PRIO","552",468837.12,457866.33,0,"RECEBIDO",217,"+90 dias","2026-04-09","200102030203"],["NFS-e Servico/Locacao","2026-04-06","2026-06-25","PETROLEO BRASILEIRO S.A RM 74","Petrobras","553",22340.08,22340.07,0,"RECEBIDO",166,"+90 dias","2026-08-19","PTH23211"],["NFS-e Servico/Locacao","2026-04-10","2026-04-25","TRANSPETRO#2 - FRS: 1001910784","Transpetro","554",67451.8,66014.36,0,"RECEBIDO",227,"+90 dias","2026-05-07","200203"],["NFS-e Servico/Locacao","2026-04-13","2026-04-20","3R PETROLEUM OFFSHORE S.A","3R Petroleum / Brava","556",534055.7,534055.7,0,"RECEBIDO",232,"+90 dias","2026-04-24","PTH047-0001-02-011"],["NFS-e Servico/Locacao","2026-04-14","2026-04-20","3R PETROLEUM OFFSHORE S.A","3R Petroleum / Brava","557",716646.45,716646.45,0,"RECEBIDO",232,"+90 dias","2026-05-19","PTH047-0001-25-11"],["NFS-e Servico/Locacao","2026-04-24","2026-05-25","PETROLEO BRASILEIRO","Petrobras","558",37301.93,37301.92,0,"RECEBIDO",197,"+90 dias","2026-04-30","200302"],["NFS-e Servico/Locacao","2026-05-05","2026-07-25","PETROLEO BRASILEIRO RM 76","Petrobras","559",14370.09,14370.07,0,"RECEBIDO",136,"+90 dias","2026-07-24","PTH23211"],["NFS-e Servico/Locacao","2026-05-05","2026-07-25","PETROLEO BRASILEIRO RM 77","Petrobras","560",30065.06,30065.03,0,"RECEBIDO",136,"+90 dias","2026-07-24","PTH23211"],["NFS-e Servico/Locacao","2026-05-05","2026-05-25","PETROLEO BRASILEIRO RM 27","Petrobras","561",91099.34,91099.34,0,"RECEBIDO",197,"+90 dias","2026-05-25","PTH24138"],["NFS-e Servico/Locacao","2026-05-05","2026-05-25","PETROLEO BRASILEIRO RM 28","Petrobras","562",322639.13,322639.1,0,"RECEBIDO",197,"+90 dias","2026-05-25","PTH24138"],["NFS-e Servico/Locacao","2026-05-06","2026-05-25","TRANSPETRO#2 FRS 1001918800","Transpetro","564",83730.59,81946.24,0,"RECEBIDO",197,"+90 dias","2026-05-29","200203"],["NFS-e Servico/Locacao","2026-05-08","2026-06-20","3R PETROLEUM OFFSHORE S.A","3R Petroleum / Brava","565",568877.59,568877.59,0,"RECEBIDO",171,"+90 dias","2026-05-19","PTH-S-047-0001-25-014"],["NFS-e Servico/Locacao","2026-05-08","2026-06-20","3R PETROLEUM OFFSHORE S.A","3R Petroleum / Brava","566",605499.52,605499.52,0,"RECEBIDO",171,"+90 dias","2026-05-19","PTH-V-047-0001-25-012"],["NFS-e Servico/Locacao","2026-06-03","2026-06-25","PETROLEO BRASILEIRO RM 29","Petrobras","568",5629.77,5629.77,0,"RECEBIDO",166,"+90 dias","2026-06-24","PTH24138"],["NFS-e Servico/Locacao","2026-06-03","2026-08-25","PETROLEO BRASILEIRO RM 78","Petrobras","569",4523.05,4523.04,0,"RECEBIDO",105,"+90 dias","2026-08-27","PTH23211"],["NFS-e Servico/Locacao","2026-06-03","2026-08-25","PETROLEO BRASILEIRO RM 79","Petrobras","570",18543.54,18543.52,0,"RECEBIDO",105,"+90 dias","2026-08-27","PTH23211"],["NFS-e Servico/Locacao","2026-06-03","2026-08-25","PETROLEO BRASILEIRO RM 80","Petrobras","571",57377.63,57377.62,0,"RECEBIDO",105,"+90 dias","2026-08-27","PTH23211"],["NFS-e Servico/Locacao","2026-06-03","2026-07-20","3R PETROLEUM OFFSHORE S.A","3R Petroleum / Brava","572",638036.38,638036.39,0,"RECEBIDO",141,"+90 dias","2026-06-19","PTH-S-047-0001-25-015"],["NFS-e Servico/Locacao","2026-06-03","2026-07-20","3R PETROLEUM OFFSHORE S.A","3R Petroleum / Brava","573",846847.64,846847.64,0,"RECEBIDO",141,"+90 dias","2026-06-19","PTH-V-047-0001-25-013"],["NFS-e Servico/Locacao","2026-06-08","2026-06-25","PETROLEO BRASILEIRO S.A - TRANSPETRO#2","Transpetro","574",71535.64,70011.17,0,"RECEBIDO",166,"+90 dias","2026-06-29","200203"],["NFS-e Servico/Locacao","2026-06-19","2026-07-20","3R PETROLEM OFFSHORE S.A","3R Petroleum / Brava","575",470629.98,470629.98,0,"RECEBIDO",141,"+90 dias","2026-07-17","PTH-S-047-0001-25-016"],["NFS-e Servico/Locacao","2026-06-19","2026-07-20","3R PETROLEM OFFSHORE S.A","3R Petroleum / Brava","576",1480149.37,1480149.37,0,"RECEBIDO",141,"+90 dias","2026-07-17","PTH-V-047-0001-25-014"],["NFS-e Servico/Locacao","2026-07-02","2026-09-25","PETROLEO BRASILEIRO RM 81","Petrobras","577",39208.21,39208.2,0,"RECEBIDO",74,"61-90 dias","2026-09-24","PTH23211"],["NFS-e Servico/Locacao","2026-07-03","2026-09-25","PETROLEO BRASILEIRO RM 82","Petrobras","578",43457.04,43457.03,0,"RECEBIDO",74,"61-90 dias","2026-09-23","PTH23211"],["NFS-e Servico/Locacao","2026-07-03","2026-07-29","PETROLEO BRASILEIRO S.A","Petrobras","579",97209.95,97209.95,0,"RECEBIDO",132,"+90 dias","2026-07-29",""],["NFS-e Servico/Locacao","2026-07-03","2026-07-25","PETROLEO BRASILEIRO RM 30","Petrobras","580",14877.79,14878.08,0,"RECEBIDO",136,"+90 dias","2026-07-27","PTH24138"],["NFS-e Servico/Locacao","2026-07-03","2026-07-25","PETROLEO BRASILEIRO RM 31","Petrobras","581",91485.77,91485.78,0,"RECEBIDO",136,"+90 dias","2026-07-27","PTH24138"],["NFS-e Servico/Locacao","2026-08-05","2026-11-03","PETROLEO BRASILEIRO RM 83","Petrobras","582",24224.69,24224.65,0,"RECEBIDO",35,"31-60 dias","2026-10-29","PTH23211"],["NFS-e Servico/Locacao","2026-08-05","2026-09-05","PETROLEO BRASILEIRO RM 32","Petrobras","583",147305.15,147305.17,0,"RECEBIDO",94,"+90 dias","2026-08-27","PTH24138"],["NFS-e Servico/Locacao","2026-08-05","2026-09-05","PETROLEO BRASILEIRO RM 33","Petrobras","584",31223.35,31223.37,0,"RECEBIDO",94,"+90 dias","2026-08-27","PTH24138"],["NFS-e Servico/Locacao","2026-08-05","2026-09-05","PETROLEO BRASILEIRO RM 34","Petrobras","585",10649.57,10649.57,0,"RECEBIDO",94,"+90 dias","2026-08-27","PTH24138"],["NFS-e Servico/Locacao","2026-08-05","2026-09-05","PETROLEO BRASILEIRO RM 35","Petrobras","586",9503.84,9503.85,0,"RECEBIDO",94,"+90 dias","2026-09-29","PTH24138"],["NFS-e Servico/Locacao","2026-08-05","2026-09-05","PETROLEO BRASILEIRO RM 36","Petrobras","587",900.1,900.11,0,"RECEBIDO",94,"+90 dias","2026-08-27","PTH24138"],["NFS-e Servico/Locacao","2026-08-12","2026-09-11","PETROLEO BRASILEIRO FRS 1001933587","Petrobras","588",73267.42,73267.42,0,"RECEBIDO",88,"61-90 dias","2026-09-02",""],["NFS-e Servico/Locacao","2026-08-12","2026-09-11","PETROLEO BRASILEIRO FRS 1001939580","Petrobras","589",85697.62,83871.35,0,"RECEBIDO",88,"61-90 dias","2026-09-01",""],["NFS-e Servico/Locacao","2026-08-13","2026-09-12","PETROLEO BRASILEIRO S.A - TRANSPETRO#2","Transpetro","590",29946.19,29946.19,0,"RECEBIDO",87,"61-90 dias","2026-09-02","200203"],["NFS-e Servico/Locacao","2026-08-17","2026-09-20","3R PETROLEUM OFFSHORE S.A","3R Petroleum / Brava","592",1940843.79,1940843.79,0,"RECEBIDO",79,"61-90 dias","2026-08-25","PTH-V-047-0001-26-001"],["NFS-e Servico/Locacao","2026-08-17","2026-09-20","3R PETROLEUM OFFSHORE S.A","3R Petroleum / Brava","593",402463.06,402463.06,0,"RECEBIDO",79,"61-90 dias","2026-08-25","PTH-S-047-0001-26-001"],["NFS-e Servico/Locacao","2026-08-17","2026-09-20","3R PETROLEUM OFFSHORE S.A","3R Petroleum / Brava","594",369552.08,369552.08,0,"RECEBIDO",79,"61-90 dias","2026-08-25","PTH-S-047-0001-26-002"],["NFS-e Servico/Locacao","2026-08-17","2026-09-28","TRIDENT ENERGY DO BRASIL LTDA","Trident Energy","595",335367.61,335367.59,0,"RECEBIDO",71,"61-90 dias","2026-09-21","201001020202"],["NFS-e Servico/Locacao","2026-08-17","2026-09-28","TRIDENT ENERGY DO BRASIL LTDA","Trident Energy","596",120511.23,120511.23,0,"RECEBIDO",71,"61-90 dias","2026-10-20","201001020202"],["NFS-e Servico/Locacao","2026-09-08","2026-12-09","PETROLEO BRASILEIRO RM 84","Petrobras","597",10935.4,10935.41,0,"RECEBIDO",-1,"A vencer","2026-11-26","PTH23211"],["NFS-e Servico/Locacao","2026-09-08","2026-12-09","PETROLEO BRASILEIRO RM 85 -","Petrobras","599",105728.99,105728.94,0,"RECEBIDO",-1,"A vencer","2026-11-26","PTH23211"],["NFS-e Servico/Locacao","2026-09-08","2026-09-30","PETROLEO BRASILEIRO RM 38-","Petrobras","600",227063.76,227063.75,0,"RECEBIDO",69,"61-90 dias","2026-09-29","PTH24138"],["NFS-e Servico/Locacao","2026-09-08","2026-09-30","PETROLEO BRASILEIRO RM 39-","Petrobras","601",71736.79,71736.77,0,"RECEBIDO",69,"61-90 dias","2026-09-29","PTH24138"],["NFS-e Servico/Locacao","2026-09-16","2026-11-11","PETROLEO BRASILEIRO S.A - TRANSPETRO","Transpetro","603",32085.21,32085.21,0,"RECEBIDO",27,"1-30 dias","2026-11-11","200203"],["NFS-e Servico/Locacao","2026-09-16","2026-11-11","PETROLEO BRASILEIRO S.A - TRANSPETRO#2","Transpetro","605",33929.15,33929.15,0,"RECEBIDO",27,"1-30 dias","2026-11-11","200203"],["NFS-e Servico/Locacao","2026-09-18","2026-11-02","TRANSOCEAN","Transocean","606",169202.6,169202.6,0,"RECEBIDO",36,"31-60 dias","2026-11-06","201401020101"],["NFS-e Servico/Locacao","2026-10-02","2026-11-16","SAIPEM","Saipem","610",3131.73,3131.73,0,"RECEBIDO",22,"1-30 dias","2026-11-16","PTH022-0576-26"],["NFS-e Servico/Locacao","2026-10-05","2026-11-05","PETROLEO BRASILEIRO- RM 42","Petrobras","619",237704.95,237707.94,0,"RECEBIDO",33,"31-60 dias","2026-10-26","PTH24138"],["NFS-e Servico/Locacao","2026-10-05","2026-11-05","PETROLEO BRASILEIRO- RM 41","Petrobras","620",5071.34,5071.34,0,"RECEBIDO",33,"31-60 dias","2026-10-26","PTH24138"],["NFS-e Servico/Locacao","2026-10-05","2026-11-05","PETROLEO BRASILEIRO- RM 40","Petrobras","621",217819.07,217819.01,0,"RECEBIDO",33,"31-60 dias","2026-10-26","PTH24138"],["NFS-e Servico/Locacao","2026-10-06","2026-12-24","PETROLEO BRASILEIRO- RM 86","Petrobras","622",6124.96,0,6124.96,"A_VENCER",-16,"A vencer","","PTH23211"],["NFS-e Servico/Locacao","2026-10-06","2026-12-24","PETROLEO BRASILEIRO- RM 87","Petrobras","623",34853.84,0,34853.84,"A_VENCER",-16,"A vencer","","PTH23211"],["NFS-e Servico/Locacao","2026-10-06","2026-12-24","PETROLEO BRASILEIRO- RM 88","Petrobras","624",33725.9,0,33725.9,"A_VENCER",-16,"A vencer","","PTH23211"],["NFS-e Servico/Locacao","2026-10-14","2026-11-20","3R PETROLEUM OFFSHORE S.A","3R Petroleum / Brava","626",439316.91,439316.91,0,"RECEBIDO",18,"1-30 dias","2026-11-13","PTH047-0001-26"],["NFS-e Servico/Locacao","2026-10-14","2026-11-20","3R PETROLEUM OFFSHORE S.A","3R Petroleum / Brava","627",1268008.15,1268008.15,0,"RECEBIDO",18,"1-30 dias","2026-11-13","PTH047-0001-26"],["NFS-e Servico/Locacao","2026-10-14","2026-11-20","3R PETROLEUM OFFSHORE S.A","3R Petroleum / Brava","628",294951.29,294951.28,0,"RECEBIDO",18,"1-30 dias","2026-11-13","PTH047-0001-26"],["NFS-e Servico/Locacao","2026-10-15","2027-01-15","PETROLEO BRASILEIRO- RM 43","Petrobras","629",21380.02,0,21380.02,"A_VENCER",-38,"A vencer","","200303"],["NFS-e Servico/Locacao","2026-10-26","2026-12-16","SAIPEM - SOLANA","Saipem","634",66019.47,0,66019.47,"A_VENCER",-8,"A vencer","","PTH0220607-26"],["NFS-e Servico/Locacao","2026-11-03","2026-12-18","SAIPEM","Saipem","636",23150.78,0,23150.78,"A_VENCER",-10,"A vencer","","PTH022-0620-26"],["NFS-e Servico/Locacao","2026-11-04","2026-12-04","KAROON PETROLEO","KAROON PETROLEO","640",329187.55,329187.56,0,"RECEBIDO",4,"1-30 dias","2026-12-07","PTH-076-0617-26"],["NFS-e Servico/Locacao","2026-11-05","2026-12-05","PETROLEO BRASILEIRO-  TRANSPETRO #2","Transpetro","646",69603.84,0,69603.84,"VENCIDO",3,"1-30 dias","","200203"],["NFS-e Servico/Locacao","2026-11-05","2026-12-19","TRANSOCEAN","Transocean","647",49440.35,0,49440.35,"A_VENCER",-11,"A vencer","","PTH-074-0519-26"],["NFS-e Servico/Locacao","2026-11-05","2026-12-05","PETROLEO BRASILEIRO- RM 44","Petrobras","648",30414.98,30414.98,0,"RECEBIDO",3,"1-30 dias","2026-11-24","PTH24138"],["NFS-e Servico/Locacao","2026-11-06","2026-12-06","PETROLEO BRASILEIRO- RM 46","Petrobras","650",86516.62,86516.62,0,"RECEBIDO",2,"1-30 dias","2026-11-26","PTH24138"],["NFS-e Servico/Locacao","2026-11-06","2026-12-06","PETROLEO BRASILEIRO- RM45","Petrobras","653",52932.05,52932.05,0,"RECEBIDO",2,"1-30 dias","2026-11-26","PTH24138"],["NFS-e Servico/Locacao","2026-11-06","2026-12-06","PETROLEO BRASILEIRO-  RM47","Petrobras","654",128067.16,128067.19,0,"RECEBIDO",2,"1-30 dias","2026-11-24","PTH24138"],["NFS-e Servico/Locacao","2026-11-06","2026-12-08","SBM","SBM Offshore","655",495913.3,495913.3,0,"RECEBIDO",0,"A vencer","2026-12-08","PTH015-0607-26"],["NFS-e Servico/Locacao","2026-11-09","2027-02-09","PETROLEO BRASILEIRO- RM90","Petrobras","657",10063.61,0,10063.61,"A_VENCER",-63,"A vencer","","PTH23211"],["NFS-e Servico/Locacao","2026-11-09","2027-02-09","PETROLEO BRASILEIRO- RM89","Petrobras","658",5031.81,0,5031.81,"A_VENCER",-63,"A vencer","","PTH23211"],["NFS-e Servico/Locacao","2026-11-13","2026-12-14","3R PETROLEUM OFFSHORE S.A - BM007","3R Petroleum / Brava","663",981321.57,0,981321.57,"A_VENCER",-6,"A vencer","","PTH-V-047-0001-26-003"],["NFS-e Servico/Locacao","2026-11-13","2026-12-14","3R PETROLEUM OFFSHORE S.A -BM013","3R Petroleum / Brava","664",71527.86,0,71527.86,"A_VENCER",-6,"A vencer","","PTH-V-047-0001-26-005"],["NFS-e Servico/Locacao","2026-11-17","2026-12-14","3R PETROLEUM OFFSHORE S.A - BM 015","3R Petroleum / Brava","665",422461.87,0,422461.87,"A_VENCER",-6,"A vencer","","PTH-S-047-0001-26-005"],["NFS-e Servico/Locacao","2026-11-23","2026-12-23","KAROON PETROLEO \u0026 GAS LTDA","KAROON PETROLEO \u0026 GAS LTDA","666",548849.04,0,548849.04,"A_VENCER",-15,"A vencer","","PTH076-0615-26"],["NFS-e Servico/Locacao","2026-12-07","2027-01-07","PETROLEO BRASILEIRO- RM48","Petrobras","669",76918.81,0,76918.81,"A_VENCER",-30,"A vencer","",""],["NFS-e Servico/Locacao","2026-12-07","","PETROLEO BRASILEIRO- RM01","Petrobras","670",4322.97,0,4322.97,"A_VENCER",null,"sem venc.","",""],["NFS-e Servico/Locacao","2026-12-07","","3R PETROLEUM OFFSHORE S.A","3R Petroleum / Brava","671",459589.75,0,459589.75,"A_VENCER",null,"sem venc.","",""],["NFS-e Servico/Locacao","2026-12-07","","3R PETROLEUM OFFSHORE S.A","3R Petroleum / Brava","672",262572.89,0,262572.89,"A_VENCER",null,"sem venc.","",""],["NFS-e Servico/Locacao","2026-12-07","","PETROLEO BRASILEIRO- RM92","Petrobras","674",34183.11,0,34183.11,"A_VENCER",null,"sem venc.","",""],["NFS-e Servico/Locacao","2026-12-08","2027-01-08","PETROLEO BRASILEIRO- RM91","Petrobras","675",41500.27,0,41500.27,"A_VENCER",-31,"A vencer","",""],["Faturas de Locacao","","2025-11-18","3R PETROLEUM OFFSHORE","3R Petroleum / Brava","25855",225165.68,225165.68,0,"RECEBIDO",385,"+90 dias","2025-11-18","PTH047-0001-25"],["Faturas de Locacao","2025-11-11","2025-12-20","3 R PETROLEUM - FATURA DE LOCAÇÃO - PO 111259","3R Petroleum / Brava","25856",299237.28,299237.28,0,"RECEBIDO",353,"+90 dias","2025-12-20","PTH047-0001-25"],["Faturas de Locacao","2025-12-05","2026-01-20","3R PETROLEUM OFFSHORE S.A","3R Petroleum / Brava","25857",334900.02,334900.02,0,"RECEBIDO",322,"+90 dias","2026-01-19","PTH047-0001-25"],["Faturas de Locacao","2026-01-22","2026-02-20","3R PETROLEUM OFFSHORE S.A","3R Petroleum / Brava","25858",427642.05,427642.05,0,"RECEBIDO",291,"+90 dias","2026-02-20","PTH047-0001-25-010"],["Faturas de Locacao","2026-02-06","2026-03-20","3R PETROLEUM BM032-PTH-L-047-0001-25-011 PEDIDO 112205","3R Petroleum / Brava","25859",452343.42,452343.42,0,"RECEBIDO",263,"+90 dias","2026-03-20","PTH-L-047-0001-25-011"],["Faturas de Locacao","2026-02-11","2026-04-11","PETRO RIO - MD 4170791 PO 44500122148","PRIO","25860",92340,87618.35,0,"RECEBIDO",241,"+90 dias","2026-02-13","FORTE"],["Faturas de Locacao","2026-02-23","2026-04-24","PETRO RIO","PRIO","25861",95418,90704.35,0,"RECEBIDO",228,"+90 dias","2026-02-26","FORTE"],["Faturas de Locacao","2026-02-23","2026-04-24","PETRO RIO","PRIO","25862",95418,90704.35,0,"RECEBIDO",228,"+90 dias","2026-02-26","FORTE"],["Faturas de Locacao","2026-03-05","2026-04-20","3R PETROLEUM BM035-PTH-L-047-0001-25-012 PEDIDO 112468","3R Petroleum / Brava","25863",458062.6,458062.6,0,"RECEBIDO",232,"+90 dias","2026-04-17","PTH-L-047-0001-25-012"],["Faturas de Locacao","2026-04-22","2026-05-20","3R PETROLEUM BM26320-001 PEDIDO 112482","3R Petroleum / Brava","25864",25607.28,25607.28,0,"RECEBIDO",202,"+90 dias","2026-05-19","PTH26320"],["Faturas de Locacao","2026-05-08","2026-06-20","3R PETROLEUM BM038-0001 PEDIDO 113085","3R Petroleum / Brava","25865",433185.54,433185.54,0,"RECEBIDO",171,"+90 dias","2026-05-19","PTH04-0001-25-013"],["Faturas de Locacao","2026-05-21","2026-06-20","3R PETROLEUM BM-PTH-26320-002","3R Petroleum / Brava","25866",198456.42,198456.42,0,"RECEBIDO",171,"+90 dias","2026-06-19","PTH-26320-002"],["Faturas de Locacao","2026-05-25","2026-06-20","3R PETROLEUM BM041-PTH-L-047-0001-25-014","3R Petroleum / Brava","25867",479571.8,479571.8,0,"RECEBIDO",171,"+90 dias","2026-06-19","PTH047-0001-25-014"],["Faturas de Locacao","2026-06-03","2026-07-20","3R PETROLEUM BM-PTH-26320-003","3R Petroleum / Brava","25868",198456.42,198456.42,0,"RECEBIDO",141,"+90 dias","2026-07-03","PTH-26320-003"],["Faturas de Locacao","2026-06-19","2026-07-20","3R PETROLEUM BM044- PTH-047-0001-25-015","3R Petroleum / Brava","25870",513067.98,513067.98,0,"RECEBIDO",141,"+90 dias","2026-07-17","PTH-047-0001-25-015"],["Faturas de Locacao","2026-06-23","2026-07-20","3R PETROLEUM BM-PTH-047-0363-26-001","3R Petroleum / Brava","25871",149243.57,149243.57,0,"RECEBIDO",141,"+90 dias","2026-07-21","PTH-047-0363-26-001"],["Faturas de Locacao","2026-07-06","2026-08-20","3R PETROLEUM BM-PTH-26320-004","3R Petroleum / Brava","25872",121634.58,121634.58,0,"RECEBIDO",110,"+90 dias","2026-08-04","PTH-26320-004"],["Faturas de Locacao","2026-07-06","2026-08-20","3R PETROLEUM BM-PTH-047-0363-26-002","3R Petroleum / Brava","25873",88600.54,88600.54,0,"RECEBIDO",110,"+90 dias","2026-08-04","PTH-047-0363-26-002"],["Faturas de Locacao","2026-08-12","2026-09-20","3R PETROLEUM BM046-PTH-L-047-0001-25-016","3R Petroleum / Brava","25874",436493.69,436493.69,0,"RECEBIDO",79,"61-90 dias","2026-09-11","PTH-L-047-0001-25-016"],["Faturas de Locacao","2026-08-12","2026-09-20","3R PETROLEUM BM005-PTH-L-047-0001-26-002","3R Petroleum / Brava","25875",88054.5,88054.5,0,"RECEBIDO",79,"61-90 dias","2026-08-25","PTH-L-047-0001-26-002"],["Faturas de Locacao","2026-08-17","2026-09-20","3R PRETROLEUM BM047-PTH-L-047-0001-25-017","3R Petroleum / Brava","25876",424188.8,424188.8,0,"RECEBIDO",79,"61-90 dias","2026-08-25","PTH-L-047-0001-25-017"],["Faturas de Locacao","2026-08-17","2026-09-20","3R PETROLEUM BM004-PTH-V-047-0001-26-002","3R Petroleum / Brava","25877",1926354.08,1926354.08,0,"RECEBIDO",79,"61-90 dias","2026-08-25","PTH-V-047-0001-26-002"],["Faturas de Locacao","2026-08-17","2026-09-20","3R PETROLEUM BM002-PTH-L-047-0001-26-001","3R Petroleum / Brava","25878",90989.65,90989.65,0,"RECEBIDO",79,"61-90 dias","2026-08-25","PTH-L-047-0001-26-001"],["Faturas de Locacao","2026-10-14","2026-11-14","3R PETROLEUM BM002-PTH-L-047-0001-26-002","3R Petroleum / Brava","25879",258584.72,214237.44,0,"RECEBIDO",24,"1-30 dias","2026-11-13","PTH-L-047-0001-26-004"],["Faturas de Locacao","2026-11-03","2026-12-03","3R PETROLEUM BM002-PTH-L-047-0001-26-002","3R Petroleum / Brava","25881",253078.5,0,253078.5,"VENCIDO",5,"1-30 dias","","PTH047-0001-26"],["Faturas de Locacao","2026-11-13","2026-12-13","3R PETROLEUM BM014-PTH-L-047-0001-26-005","3R Petroleum / Brava","25882",236490.28,0,236490.28,"A_VENCER",-5,"A vencer","","PTH047-0001-26-005"],["Faturas de Locacao","2026-12-07","2026-12-21","3R PETROLEUM BM017-PTH-L-047-0001-26-006","3R Petroleum / Brava","25883",165422,0,165422,"A_VENCER",-13,"A vencer","","PTH-L-047-0001-26-006"],["Vendas (NFS-e Produtos)","2026-05-28","2026-06-26","ASA BRASIL","ASA Brasil","1723",9600,9600,0,"RECEBIDO",165,"+90 dias","2026-07-03",""],["Vendas (NFS-e Produtos)","2026-06-11","2026-07-10","ASA BRASIL","ASA Brasil","1754",58643.25,58643.25,0,"RECEBIDO",151,"+90 dias","2026-07-10",""],["Vendas (NFS-e Produtos)","2026-07-20","2026-09-02","TRANSOCEAN","Transocean","1822",43512,43512,0,"RECEBIDO",97,"+90 dias","2026-09-08","2014010103"],["Vendas (NFS-e Produtos)","2026-08-03","2026-09-01","SBM OFFSHORE","SBM Offshore","1866",44800,44800,0,"RECEBIDO",98,"+90 dias","2026-10-13",""],["Vendas (NFS-e Produtos)","2026-08-03","2026-09-01","SBM OFFSHORE","SBM Offshore","1867",77412,77412,0,"RECEBIDO",98,"+90 dias","2026-10-13",""],["Vendas (NFS-e Produtos)","2026-08-05","2026-09-03","SBM OFFSHORE","SBM Offshore","1882",82060,82060,0,"RECEBIDO",96,"+90 dias","2026-09-03","20150101010201.00"],["Vendas (NFS-e Produtos)","2026-08-14","2026-09-28","TRANSOCEAN","Transocean","1898",12315,12315,0,"RECEBIDO",71,"61-90 dias","2026-09-29","2014010105"],["Vendas (NFS-e Produtos)","2026-08-14","2026-09-28","TRANSOCEAN","Transocean","1899",55943.52,55943.52,0,"RECEBIDO",71,"61-90 dias","2026-09-29","2014010105"],["Vendas (NFS-e Produtos)","2026-08-18","2026-10-01","TRANSOCEAN","Transocean","1905",4500,4500,0,"RECEBIDO",68,"61-90 dias","2026-10-09",""],["Vendas (NFS-e Produtos)","2026-11-06","2026-12-08","SBM OFFSHORE","SBM Offshore","2030",39615,39615,0,"RECEBIDO",0,"A vencer","2026-12-08","PTH015-0607-27"],["Vendas (NFS-e Produtos)","2026-11-12","2026-12-12","SBM OFFSHORE","SBM Offshore","2044",2375,0,2375,"A_VENCER",-4,"A vencer","","PTH015-0607-27"]],"seacrest":{"pago":371038.49,"aberto":123820.21000000002,"total":494858.7},"baseDate":"2026-12-08","fileName":"PLANILHA PETRO - FINANCEIRO ATUAL.xlsx (SharePoint)","syncedAt":"2026-12-08T17:22:43.883Z","origem":"SharePoint / Intranet - Liliane","arquivoEm":"2026-12-08T14:17:49","avisos":["aba do tipo \u0027danfe\u0027 nao encontrada na planilha","nota 499 (NFS-e Servico/Locacao): vencimento 12/08/2025 e anterior a emissao 11/12/2025 - confira o ano na planilha","nota 509 (NFS-e Servico/Locacao): vencimento 11/02/2025 e anterior a emissao 11/12/2025 - confira o ano na planilha","nota 670 (NFS-e Servico/Locacao): vencimento \u002707/01/202\u0027 nao e uma data valida - corrigir na planilha","nota 671 (NFS-e Servico/Locacao): vencimento \u002707/01/203\u0027 nao e uma data valida - corrigir na planilha","nota 672 (NFS-e Servico/Locacao): vencimento \u002707/01/204\u0027 nao e uma data valida - corrigir na planilha","nota 674 (NFS-e Servico/Locacao): vencimento \u002707/01/206\u0027 nao e uma data valida - corrigir na planilha"]};
+
+/* ============ formatadores ============ */
+const BRL  = n => n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const BRL0 = n => n.toLocaleString('pt-BR',{maximumFractionDigits:0});
+const MI   = n => (n/1e6).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const sum  = (a,k) => a.reduce((s,x)=>s+(k?x[k]:x),0);
+const dt   = s => s ? s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4) : '—';
+const MES  = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const round2 = n => Math.round(n*100)/100;
+const iso = d => d ? d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0') : '';
+
+/* ============ leitura da planilha ============ */
+function norm(s){
+  return String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+         .toUpperCase().replace(/\s+/g,' ').trim();
+}
+function toNum(v){
+  if (typeof v === 'number') return isFinite(v) ? v : null;
+  if (v==null) return null;
+  const s = String(v).trim();
+  if (!s || s === '-') return null;
+  if (!/^-?[\d.,\s]+$/.test(s)) return null;
+  let t = s.replace(/\s/g,'');
+  if (t.indexOf(',') >= 0) t = t.replace(/\./g,'').replace(',','.');
+  const n = Number(t);
+  return isFinite(n) ? n : null;
+}
+function serialToDate(n){
+  const d = new Date(Date.UTC(1899,11,30) + Math.floor(n)*86400000);
+  return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+}
+function toDate(v){
+  if (v instanceof Date) return new Date(v.getFullYear(), v.getMonth(), v.getDate());
+  if (typeof v === 'number') return (v>20000 && v<80000) ? serialToDate(v) : null;
+  if (v==null) return null;
+  const s = String(v).trim();
+  if (!s) return null;
+  if (/^-?[\d.]+$/.test(s)) { const n=Number(s); return (n>20000&&n<80000) ? serialToDate(n) : null; }
+  const m = s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+  if (m){
+    let d=+m[1], mo=+m[2], y=+m[3];
+    if (y<100) y += 2000;
+    if (mo>=1 && mo<=12 && d>=1 && d<=31 && y>=2000 && y<=2100) return new Date(y, mo-1, d);
+  }
+  return null;
+}
+function grupoDe(c){
+  const u = norm(c);
+  if (/3 ?R ?PETROL|3R PRETROL|3R PETROLEM/.test(u)) return '3R Petroleum';
+  if (/TRANSPETRO/.test(u)) return 'Transpetro';
+  if (/PETROLEO BRASILEIRO|PETROLEO BARSILEIRO|PETROBRAS|PETROBR/.test(u)) return 'Petrobras';
+  if (/PRIO|PETRO RIO/.test(u)) return 'PRIO';
+  if (/TRIDENT/.test(u)) return 'Trident Energy';
+  if (/SBM/.test(u)) return 'SBM Offshore';
+  if (/TRANSOCEAN/.test(u)) return 'Transocean';
+  if (/SAIPEM/.test(u)) return 'Saipem';
+  if (/PERENCO/.test(u)) return 'Perenco';
+  if (/ASA BRASIL/.test(u)) return 'ASA Brasil';
+  if (/SEACREST/.test(u)) return 'Seacrest';
+  if (/SMARTCOAT|SMART COAT/.test(u)) return 'Smartcoat';
+  return u === '' ? '(sem cliente)' : String(c).trim();
+}
+/* indices 0-based de coluna (A=0). firstRow = indice 0-based da 1a linha de dados */
+/* ===== leitor do navegador: colunas SEMPRE pelo nome do cabecalho =====
+   Ate 21/09/2026 este leitor usava posicoes fixas e passou a ler o numero
+   da nota como valor quando a planilha ganhou colunas novas. Agora ele
+   procura cada coluna pelo titulo, como o atualizar.ps1 faz. */
+const ALIAS = {
+  emissao: ['EMISSAO','DATA DE EMISSAO','DATA EMISSAO'],
+  venc:    ['VENCIMENTO','DATA DE VENCIMENTO'],
+  cliente: ['CLIENTE'],
+  tipo:    ['TIPO'],
+  num:     ['N','NUMERO','NF','NOTA'],
+  valor:   ['VALOR','VALOR BRUTO','VALOR TOTAL'],
+  liquido: ['C/ RETENCOES','C/RETENCOES','COM RETENCOES','VALOR LIQUIDO','LIQUIDO'],
+  pago:    ['VALOR PAGO'],
+  dtpago:  ['DATA DE PAGAMENTO','DATA DE PG','DATA PAGAMENTO','DATA DE PGTO'],
+  status:  ['STATUS','SITUACAO'],
+  cc:      ['CENTRO DE CUSTO','PRESTACAO C/C','PRESTACAO CC'],
+  obs:     ['OBS','OBSERVACAO','OBSERVACOES']
+};
+const ORIGENS = {
+  servico:  'NFS-e Servico/Locacao',
+  locacao:  'Faturas de Locacao',
+  produtos: 'Vendas (NFS-e Produtos)',
+  danfe:    'NF-e Venda (DANFE)'
+};
+
+function classificaAba(nome){
+  const u = norm(nome);
+  if (u.indexOf('SEACREST') >= 0) return 'seacrest';
+  if (u.indexOf('PRODUTOS') >= 0) return 'produtos';
+  if (u.indexOf('NFS') === 0 || u.indexOf('NFS-E') >= 0) return 'servico';
+  if (u.indexOf('FATURAS') >= 0 && u.indexOf('LOCACAO') >= 0) return 'locacao';
+  if (u.indexOf('NF-E') >= 0) return 'danfe';
+  return null;
+}
+
+/* O !ref de varias abas nao comeca em A1. Forcamos a origem para A1 para
+   que grid[i][c] corresponda sempre a linha i+1 / coluna c da planilha. */
+function gridDe(ws){
+  if (!ws || !ws['!ref']) return [];
+  const R = XLSX.utils.decode_range(ws['!ref']);
+  R.s.r = 0; R.s.c = 0;
+  return XLSX.utils.sheet_to_json(ws, {header:1, raw:true, defval:null, blankrows:true, range:R});
+}
+
+function cabecalho(s){
+  return norm(s).replace(/[ºª°]/g,'').replace(/[.:]+$/,'').trim();
+}
+
+function mapearColunas(grid){
+  let melhor = null, linha = -1, n = 0;
+  const lim = Math.min(20, grid.length);
+  for (let l = 0; l < lim; l++){
+    const row = grid[l];
+    if (!row) continue;
+    const achou = {};
+    for (let c = 0; c < Math.min(40, row.length); c++){
+      const h = cabecalho(row[c]);
+      if (!h) continue;
+      for (const k in ALIAS){
+        if (achou[k] === undefined && ALIAS[k].indexOf(h) >= 0) achou[k] = c;
+      }
+    }
+    const q = Object.keys(achou).length;
+    if (achou.cliente !== undefined && achou.valor !== undefined && q > n){
+      melhor = achou; linha = l; n = q;
+    }
+  }
+  return melhor ? { col: melhor, primeira: linha + 1 } : null;
+}
+
+function lerPlanilha(wb){
+  const rows = [], avisos = [], achadas = {};
+  let sea = null;
+  const hoje = new Date(); hoje.setHours(0,0,0,0);
+
+  wb.SheetNames.forEach(nome => {
+    const tipo = classificaAba(nome);
+    if (!tipo || achadas[tipo]) return;
+    achadas[tipo] = nome;
+    const grid = gridDe(wb.Sheets[nome]);
+
+    if (tipo === 'seacrest') {
+      let colLbl = 1, colVal = 3;
+      for (let l = 0; l < Math.min(20, grid.length); l++){
+        const row = grid[l]; if (!row) continue;
+        for (let c = 0; c < Math.min(20, row.length); c++){
+          const h = cabecalho(row[c]);
+          if (h.indexOf('DATA DE PG') === 0 || h === 'DATA') colLbl = c;
+          if (h === 'VALOR') colVal = c;
+        }
+      }
+      let pago = 0, aberto = 0, total = 0;
+      grid.forEach(r => {
+        if (!r) return;
+        const lbl = norm(r[colLbl]);
+        const v = toNum(r[colVal]);
+        if (v === null) return;
+        if (lbl === 'PAGO') pago = v;
+        else if (lbl === 'EM ABERTO') aberto = v;
+        else if (lbl === 'TOTAL') total = v;
+      });
+      if (pago || aberto || total) sea = {pago:round2(pago), aberto:round2(aberto), total:round2(total)};
+      return;
+    }
+
+    const mapa = mapearColunas(grid);
+    if (!mapa) { avisos.push("não achei o cabeçalho da aba '" + nome + "'"); return; }
+    const col = mapa.col;
+    const g = (r, k) => (col[k] === undefined || r[col[k]] == null) ? '' : r[col[k]];
+
+    for (let i = mapa.primeira; i < grid.length; i++){
+      const r = grid[i];
+      if (!r) continue;
+
+      const cliente = String(g(r,'cliente')).trim();
+      const valTxt  = g(r,'valor');
+      const numTxt  = String(g(r,'num')).trim();
+      if (!cliente && valTxt === '' && !numTxt) continue;
+      if (tipo === 'danfe' && norm(g(r,'tipo')).indexOf('VENDA') < 0) continue;
+
+      const statusTxt = g(r,'status'), obs = g(r,'obs');
+      const blob = norm(String(valTxt) + ' | ' + String(statusTxt) + ' | ' + String(obs));
+      if (/CANCELAD|INUTILIZ|SUBSTITU|RECUSAD/.test(blob)) continue;
+
+      const valor = toNum(valTxt);
+      if (valor === null || valor <= 0) continue;
+
+      const liqTxt = g(r,'liquido');
+      const liq = toNum(liqTxt);
+      const base = (liq !== null && liq > 0) ? liq : valor;
+      if ((liq === null || liq <= 0) && /^#/.test(String(liqTxt))) {
+        avisos.push('nota ' + numTxt + ' (' + ORIGENS[tipo] + '): C/ RETENÇÕES com erro na planilha, usado o valor bruto');
+      }
+
+      const pago = toNum(g(r,'pago'));
+      const dPag = toDate(g(r,'dtpago'));
+      const st = norm(statusTxt), ob = norm(obs);
+      /* Um VALOR PAGO muito maior que o valor do titulo nao e o pagamento DESTE titulo:
+         e pagamento em bloco, e a coluna VALOR passa a guardar o que ainda falta receber.
+         Caso da fatura 25879 (valor 44.347,28, pago 214.237,44), que entrava como quitada.
+         So vale quando o STATUS nao diz PAGO - ai o texto manda. */
+      const pagoBloco = (pago !== null && pago > base + 100 && pago > base * 1.05);
+      const quitadoTexto = /^PAG/.test(st) || /PAGA|PAGO/.test(ob);
+      if (pagoBloco && !quitadoTexto) {
+        avisos.push('nota ' + numTxt + ' (' + ORIGENS[tipo] + '): VALOR PAGO (' + BRL(pago)
+                  + ') maior que o valor (' + BRL(base) + ') — tratado como pagamento em bloco, o título segue em aberto');
+      }
+      const quitado = quitadoTexto || ((dPag !== null || (pago !== null && pago > 0)) && !pagoBloco);
+
+      const vencTxt = g(r,'venc');
+      const dVenc = toDate(vencTxt);
+      if (dVenc === null && String(vencTxt).trim() !== '') {
+        avisos.push('nota ' + numTxt + ' (' + ORIGENS[tipo] + "): vencimento '" + String(vencTxt) + "' não é uma data válida — corrigir na planilha");
+      }
+      const dEmis = toDate(g(r,'emissao'));
+
+      /* Vencimento anterior a emissao e sempre erro de digitacao, quase sempre no ano.
+         Nao pode virar VENCIDO: a 629 (venc 15/01/2026 numa nota emitida em 15/10/2026)
+         entrou como 278 dias de atraso e inflou o total vencido do painel. */
+      const dataRuim = (dVenc && dEmis && dVenc < dEmis);
+      if (dataRuim) {
+        avisos.push('nota ' + numTxt + ' (' + ORIGENS[tipo] + '): vencimento ' + dt(iso(dVenc))
+                  + ' é anterior à emissão ' + dt(iso(dEmis)) + ' — confira o ano na planilha');
+      }
+
+      const aberto = quitado ? 0 : round2(base);
+      const receb  = quitado ? round2((pago !== null && pago > 0) ? pago : base) : 0;
+      const dias   = (dVenc && !dataRuim) ? Math.floor((hoje - dVenc) / 86400000) : null;
+      const situacao = quitado ? 'RECEBIDO' : (dias !== null && dias > 0 ? 'VENCIDO' : 'A_VENCER');
+      const faixa = dataRuim   ? 'corrigir data'
+                  : dias === null ? 'sem venc.'
+                  : dias <= 0  ? 'A vencer'
+                  : dias <= 30 ? '1-30 dias'
+                  : dias <= 60 ? '31-60 dias'
+                  : dias <= 90 ? '61-90 dias' : '+90 dias';
+
+      rows.push([
+        ORIGENS[tipo], iso(dEmis), iso(dVenc), cliente, grupoDe(cliente), numTxt,
+        round2(base), receb, aberto, situacao, dias, faixa, iso(dPag), String(g(r,'cc')).trim()
+      ]);
+    }
+  });
+
+  const faltando = ['servico','locacao','produtos'].filter(t => !achadas[t]);
+  if (!rows.length) {
+    throw new Error(faltando.length
+      ? 'Não encontrei as abas de faturamento nesta planilha (faltou: ' + faltando.join(', ') + ').'
+      : 'A planilha foi lida mas nenhum título válido foi encontrado.');
+  }
+  return {
+    cols: ['origem','emissao','venc','cliente','grupo','num','valor','recebido','aberto','situacao','dias','faixa','dtpago','cc'],
+    rows: rows,
+    seacrest: sea || SNAPSHOT.seacrest,
+    baseDate: iso(hoje),
+    avisos: avisos.filter((a,i,arr) => arr.indexOf(a) === i),
+    abas: Object.keys(achadas).length,
+    faltando: faltando
+  };
+}
+
+/* ============ estado ============ */
+let ROWS = [], OPEN = [], SEA = {}, BASE = '2026-09-03', TOT = 0;
+let filt = 'todos', grp = '', mes = '', sortK = 'venc', sortD = 1;
+
+/* ============ tooltip ============ */
+const tip = document.getElementById('tip');
+function showTip(e, title, pairs){
+  tip.innerHTML = '<div class="tt">'+title+'</div>'+
+    pairs.map(p=>'<div class="tr"><span>'+p[0]+'</span><span>'+p[1]+'</span></div>').join('');
+  tip.style.opacity = 1;
+  moveTip(e);
+}
+function moveTip(e){
+  const r = tip.getBoundingClientRect();
+  let x = e.clientX + 14, y = e.clientY - r.height - 10;
+  if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14;
+  if (y < 8) y = e.clientY + 18;
+  tip.style.left = x+'px'; tip.style.top = y+'px';
+}
+function hideTip(){ tip.style.opacity = 0; }
+function bindTip(el, title, pairs){
+  el.addEventListener('mouseenter', e=>showTip(e,title,pairs));
+  el.addEventListener('mousemove', moveTip);
+  el.addEventListener('mouseleave', hideTip);
+}
+
+/* ============ aba de centro de custo ============
+   Vem das tres abas da planilha. Na NFS-e de Saida a coluna se chama
+   "PRESTACAO C/C"; nas Faturas de Locacao e nas Vendas, "CENTRO DE CUSTO".
+   Sao os mesmos codigos (PTH24138, PTH047-0001-26, ...), por isso entram juntos. */
+function renderCC(){
+  const host = document.getElementById('cc-body');
+  if (!host) return;
+  const acc = {};
+  const semCC = {fat:0, ab:0, n:0};
+  ROWS.forEach(r => {
+    const cc = String(r.cc || '').trim();
+    const alvo = cc ? (acc[cc] = acc[cc] || {fat:0, ab:0, n:0}) : semCC;
+    alvo.fat += r.valor;
+    alvo.ab  += r.aberto;
+    alvo.n++;
+  });
+  const itens = Object.keys(acc).map(k => ({cc:k, fat:acc[k].fat, ab:acc[k].ab, n:acc[k].n}))
+                      .sort((a,b)=> b.fat - a.fat);
+  const totFat = itens.reduce((s,d)=> s + d.fat, 0) + semCC.fat;
+  const totAb  = itens.reduce((s,d)=> s + d.ab, 0)  + semCC.ab;
+  const maior  = Math.max(1, ...itens.map(d=>d.fat));
+
+  let html = '<div class="cchd"><span class="cc">Centro de custo</span><span class="bar"></span>'
+           + '<span class="qt">Notas</span><span class="fa">Faturado</span><span class="ab">Em aberto</span></div>';
+  html += '<ul class="cclist">';
+  itens.forEach(d => {
+    html += '<li>'
+          + '<span class="cc">' + esc(d.cc) + '</span>'
+          + '<span class="bar"><i style="width:' + ((d.fat/maior)*100).toFixed(1) + '%"></i></span>'
+          + '<span class="qt">' + d.n + '</span>'
+          + '<span class="fa">R$ ' + BRL0(d.fat) + '</span>'
+          + '<span class="ab">' + (d.ab > 0 ? 'R$ ' + BRL0(d.ab) : '&mdash;') + '</span>'
+          + '</li>';
+  });
+  html += '</ul>';
+  if (semCC.n) {
+    html += '<div class="ccsem">' + semCC.n + (semCC.n === 1 ? ' titulo sem centro de custo na planilha' : ' titulos sem centro de custo na planilha')
+          + ' &middot; R$ ' + BRL0(semCC.fat) + ' faturados'
+          + (semCC.ab > 0 ? ', R$ ' + BRL0(semCC.ab) + ' em aberto' : '') + '</div>';
+  }
+  html += '<div class="axnote"><span class="tt">' + itens.length + ' centros de custo</span>'
+        + '<span>faturado R$ ' + BRL(totFat) + ' &middot; em aberto R$ ' + BRL(totAb) + '</span></div>';
+  host.innerHTML = html;
+}
+/* ============ aba dos meses que ainda vao entrar ============
+   Dez/26, jan/27 e fev/27 ficam fora do grafico, que e so 2026.
+   Aqui vao nota a nota, com o pedido a faturar separado do titulo emitido. */
+const VIR_MESES = ['2026-12', '2027-01', '2027-02'];
+
+function renderVir(){
+  const host = document.getElementById('vir-body');
+  if (!host) return;
+  let html = '';
+  let geral = 0;
+
+  VIR_MESES.forEach(mk => {
+    const tits = ROWS.filter(r => r.aberto > 0 && r.venc && r.venc.slice(0,7) === mk)
+                     .sort((a,b)=> a.venc < b.venc ? -1 : 1);
+    let peds = [];
+    if (MD && MD.rows && MD.cols) {
+      const ix = {}; MD.cols.forEach((c,i)=> ix[c]=i);
+      peds = MD.rows.filter(r => {
+        const v = Number(r[ix.valor]) || 0;
+        const p = String(r[ix.previsao] || '');
+        return v > 0 && p.slice(0,7) === mk;
+      }).map(r => ({nome: String(r[ix.descricao] || r[ix.cliente]), cli: String(r[ix.cliente]), v: Number(r[ix.valor]) || 0, dt: String(r[ix.previsao] || '')}));
+    }
+    const sT = tits.reduce((s,r)=> s + r.aberto, 0);
+    const sP = peds.reduce((s,r)=> s + r.v, 0);
+    geral += sT + sP;
+
+    const mm = +mk.slice(5,7), yy = mk.slice(0,4);
+    html += '<div class="virmes">'
+          + '<div class="virhd"><b>' + MES[mm-1] + '/' + yy + '</b>'
+          + '<span>' + (tits.length + peds.length) + (tits.length + peds.length === 1 ? ' lançamento' : ' lançamentos') + '</span>'
+          + '<em>R$ ' + BRL(sT + sP) + '</em></div>';
+
+    if (!tits.length && !peds.length) {
+      html += '<div class="virvazio">Nada previsto para este mês.</div>';
+    } else {
+      html += '<ul class="virlist">';
+      tits.forEach(r => {
+        html += '<li><span class="sw" style="background:var(--s2)"></span>'
+              + '<span class="d">' + dt(r.venc) + '</span>'
+              + '<span class="nm">' + esc(r.cliente) + ' <span style="color:var(--muted)">NF ' + esc(r.num) + '</span></span>'
+              + '<span class="vl">R$ ' + BRL(r.aberto) + '</span></li>';
+      });
+      peds.forEach(p => {
+        html += '<li><span class="sw" style="background:var(--s3)"></span>'
+              + '<span class="d">' + dt(p.dt) + '</span>'
+              + '<span class="nm">' + esc(p.cli) + ' <span style="color:var(--muted)">' + esc(p.nome) + ' · a faturar</span></span>'
+              + '<span class="vl">R$ ' + BRL(p.v) + '</span></li>';
+      });
+      html += '</ul>';
+    }
+    html += '</div>';
+  });
+
+  html += '<div class="axnote"><span class="tt">Total dos três meses</span><span>R$ ' + BRL(geral) + '</span></div>';
+  host.innerHTML = html;
+}
+
+/* troca entre a aba de 2026 e a dos tres meses */
+(function(){
+  const botoes = document.querySelectorAll('.abas .chip');
+  if (!botoes.length) return;
+  botoes.forEach(b => b.addEventListener('click', () => {
+    const v = b.dataset.aba;
+    botoes.forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+    document.getElementById('aba-ano').hidden = (v !== 'ano');
+    document.getElementById('aba-vir').hidden = (v !== 'vir');
+    document.getElementById('aba-cc').hidden  = (v !== 'cc');
+    const nota = document.getElementById('mo-note');
+    const notas = {ano:'2026 e 2027, em milhões de reais', vir:'o que ainda vai entrar, nota a nota', cc:'faturado e em aberto por centro de custo'};
+    if (nota) nota.textContent = notas[v] || '';
+  }));
+})();
+
+/* ============ pizza: recebido por empresa ============
+   Cinco fatias no maximo: as quatro maiores empresas e "Outros".
+   A cauda e dobrada porque dez fatias nao se distinguem, e porque
+   sete delas somam menos de 5% do total. */
+const PIE_CORES = ['var(--p1)','var(--p2)','var(--p3)','var(--p4)','var(--p5)'];
+
+function arcoRosca(cx, cy, rExt, rInt, a0, a1){
+  const p = (r, a) => [cx + r*Math.cos(a), cy + r*Math.sin(a)];
+  const grande = (a1 - a0) > Math.PI ? 1 : 0;
+  const [x1,y1] = p(rExt, a0), [x2,y2] = p(rExt, a1);
+  const [x3,y3] = p(rInt, a1), [x4,y4] = p(rInt, a0);
+  return 'M'+x1.toFixed(2)+' '+y1.toFixed(2)
+       + 'A'+rExt+' '+rExt+' 0 '+grande+' 1 '+x2.toFixed(2)+' '+y2.toFixed(2)
+       + 'L'+x3.toFixed(2)+' '+y3.toFixed(2)
+       + 'A'+rInt+' '+rInt+' 0 '+grande+' 0 '+x4.toFixed(2)+' '+y4.toFixed(2)+'Z';
+}
+
+function renderPizza(){
+  const svg = document.getElementById('pie');
+  const lista = document.getElementById('pie-list');
+  if (!svg || !lista) return;
+
+  const acc = {};
+  ROWS.forEach(r => {
+    const rec = r.valor - r.aberto;
+    if (rec <= 0) return;
+    acc[r.grupo] = (acc[r.grupo] || 0) + rec;
+  });
+  let itens = Object.keys(acc).map(k => ({nome:k, v:acc[k]})).sort((a,b)=> b.v - a.v);
+  const total = itens.reduce((s,d)=> s + d.v, 0);
+  document.getElementById('pie-tot').textContent = 'R$ ' + BRL(total);
+
+  if (!total) { svg.innerHTML = ''; lista.innerHTML = '<li class="vazio">Nada recebido ainda.</li>'; return; }
+
+  if (itens.length > 5) {
+    const cauda = itens.slice(4);
+    const soma = cauda.reduce((s,d)=> s + d.v, 0);
+    itens = itens.slice(0,4);
+    itens.push({nome:'Outros', v:soma, n:cauda.length, quais:cauda.map(d=>d.nome)});
+  }
+
+  /* rosca: 2px de folga entre fatias, como manda o espacador de marcas */
+  const cx = 80, cy = 80, rExt = 68, rInt = 42;
+  const folga = 2 / rExt;
+  let ang = -Math.PI/2;
+  let s = '';
+  itens.forEach((d,i)=>{
+    const fatia = (d.v / total) * Math.PI * 2;
+    const a0 = ang + folga/2, a1 = ang + fatia - folga/2;
+    if (a1 > a0) {
+      s += '<path d="' + arcoRosca(cx, cy, rExt, rInt, a0, a1) + '" fill="' + PIE_CORES[i]
+         + '" data-i="' + i + '" class="fatia"/>';
+    }
+    ang += fatia;
+  });
+  svg.innerHTML = s;
+
+  lista.innerHTML = '';
+  itens.forEach((d,i)=>{
+    const pc = d.v / total * 100;
+    const li = document.createElement('li');
+    li.innerHTML = '<span class="sw" style="background:' + PIE_CORES[i] + '"></span>'
+                 + '<span class="nm">' + esc(d.nome) + (d.n ? ' <span style="color:var(--muted)">(' + d.n + ')</span>' : '') + '</span>'
+                 + '<span class="vl">R$ ' + BRL0(d.v) + '</span>'
+                 + '<span class="pc">' + pc.toFixed(1).replace('.', ',') + '%</span>';
+    const linhas = [['Recebido','R$ ' + BRL(d.v)], ['Participação', pc.toFixed(1).replace('.', ',') + '%']];
+    if (d.quais) linhas.push(['Empresas', d.quais.join(', ')]);
+    bindTip(li, d.nome, linhas);
+    const caminho = svg.querySelector('[data-i="' + i + '"]');
+    if (caminho) bindTip(caminho, d.nome, linhas);
+    lista.appendChild(li);
+  });
+}
+
+/* ============ barras horizontais ============ */
+function hbars(host, items, maxEl){
+  const max = Math.max(1, ...items.map(d=>d.v));
+  host.innerHTML = '';
+  items.forEach(d=>{
+    const row = document.createElement('div');
+    row.className = 'hbar';
+    row.innerHTML =
+      '<div class="cat">'+(d.color?'<i class="dot" style="background:'+d.color+'"></i>':'')+
+        '<span class="t" title="'+esc(d.k)+'">'+esc(d.k)+'</span></div>'+
+      '<div class="track"><div class="fill" style="width:'+Math.max(0.6,d.v/max*100)+'%;background:'+(d.color||'var(--s1)')+'"></div></div>'+
+      '<div class="val">'+BRL0(d.v)+' <span class="cnt">('+d.n+')</span></div>';
+    bindTip(row, d.k, [['Em aberto','R$ '+BRL(d.v)],['Títulos',String(d.n)],['Do saldo',(TOT? (d.v/TOT*100):0).toFixed(1).replace('.',',')+'%']]);
+    host.appendChild(row);
+  });
+  maxEl.textContent = 'R$ ' + BRL(items.reduce(function(s,d){return s+d.v;},0));
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ============ render principal ============ */
+const AGE = [
+  {k:'A vencer',   f:'A vencer',   color:'var(--s1)'},
+  {k:'1–30 dias',  f:'1-30 dias',  color:'var(--warn)'},
+  {k:'31–60 dias', f:'31-60 dias', color:'var(--serious)'},
+  {k:'61–90 dias', f:'61-90 dias', color:'var(--crit)'},
+  {k:'+90 dias',   f:'+90 dias',   color:'var(--crit)'}
+];
+
+/* So aceita payload gerado pelo atualizar.ps1: toda linha precisa de situacao
+   valida. Dados montados a mao (a execucao de 14/09) traziam situacao vazia e
+   o numero da nota no lugar do valor - o painel passa a recusar isso. */
+function payloadValido(p){
+  if (!p || !Array.isArray(p.rows) || !Array.isArray(p.cols)) return false;
+  if (!p.rows.length) return false;
+  const i = p.cols.indexOf('situacao');
+  if (i < 0) return false;
+  const ok = {RECEBIDO:1, VENCIDO:1, A_VENCER:1};
+  for (let k = 0; k < p.rows.length; k++) { if (!ok[p.rows[k][i]]) return false; }
+  return true;
+}
+
+function renderAll(payload){
+  BASE = payload.baseDate || '2026-09-03';
+  SEA  = payload.seacrest || {pago:0,aberto:0,total:0};
+  const base = new Date(BASE+'T00:00:00');
+
+  ROWS = payload.rows.map(r => {
+    const o = {}; payload.cols.forEach((c,i)=> o[c] = r[i]);
+    o.aberto = Number(o.aberto)||0;
+    o.valor  = Number(o.valor)||0;
+    if (o.venc) {
+      const dv = new Date(o.venc+'T00:00:00');
+      o.dias = Math.floor((base - dv)/86400000);
+    } else o.dias = null;
+    o.situacao = o.aberto > 0 ? (o.dias !== null && o.dias > 0 ? 'VENCIDO' : 'A_VENCER') : 'RECEBIDO';
+    o.faixa = o.dias === null ? 'sem venc.'
+            : o.dias <= 0  ? 'A vencer'
+            : o.dias <= 30 ? '1-30 dias'
+            : o.dias <= 60 ? '31-60 dias'
+            : o.dias <= 90 ? '61-90 dias' : '+90 dias';
+    return o;
+  });
+  OPEN = ROWS.filter(r => r.aberto > 0);
+  TOT  = sum(OPEN,'aberto');
+
+  const venc = sum(OPEN.filter(r=>r.situacao==='VENCIDO'),'aberto');
+  const aven = sum(OPEN.filter(r=>r.situacao==='A_VENCER'),'aberto');
+  /* Base: notas emitidas em 2026, mas SO ATE O ULTIMO MES FECHADO.
+     O mes em curso esta pela metade - as notas dele mal foram emitidas e ainda
+     nao tiveram prazo de pagar, entao puxavam o indice para baixo sem motivo:
+     com novembro aberto dava 89,3%; so com meses fechados, 99,3%. */
+  const mesBase = BASE.slice(0,7);
+  let fechadoAte = (base.getMonth() === 0)
+    ? (base.getFullYear()-1) + '-12'
+    : base.getFullYear() + '-' + String(base.getMonth()).padStart(2,'0');
+  if (fechadoAte < '2026-01') fechadoAte = mesBase;   /* nada fechado ainda em 2026 */
+  const DE26 = ROWS.filter(r => {
+    const e = String(r.emissao || '').slice(0,7);
+    return e.slice(0,4) === '2026' && e <= fechadoAte;
+  });
+  const fat  = sum(DE26,'valor');
+  const rec  = fat - sum(DE26,'aberto');
+  const recN = DE26.filter(r=>r.aberto===0).length;
+  const recD = DE26.length;
+
+  /* cabecalho */
+  document.getElementById('hd-base').textContent = 'Base ' + dt(BASE);
+  const meses = ROWS.map(r=>r.emissao).filter(Boolean).sort();
+  if (meses.length) {
+    const a = meses[0], b = meses[meses.length-1];
+    document.getElementById('hd-sub').textContent =
+      'Consolidação das notas de serviço, faturas de locação e vendas emitidas entre '
+      + MES[+a.slice(5,7)-1] + '/' + a.slice(0,4) + ' e ' + MES[+b.slice(5,7)-1] + '/' + b.slice(0,4)
+      + '. Canceladas, substituídas, inutilizadas e notas de remessa ficam fora do saldo.';
+  }
+  document.getElementById('st-n').textContent = ROWS.length;
+  document.getElementById('st-o').textContent = OPEN.length + ' títulos';
+
+  /* hero + kpis */
+  document.getElementById('hero-total').textContent   = BRL(TOT);
+  document.getElementById('hero-venc').textContent    = 'R$ '+BRL0(venc);
+  document.getElementById('hero-avencer').textContent = 'R$ '+BRL0(aven);
+
+  /* Em vez de uma janela corrida de 30 dias, que corta o mes no meio,
+     a conta vai ate o ULTIMO DIA do mes seguinte - um mes fechado. */
+  const fimMes = new Date(base.getFullYear(), base.getMonth() + 2, 0);
+  const fimISO = fimMes.getFullYear() + '-' + String(fimMes.getMonth()+1).padStart(2,'0') + '-' + String(fimMes.getDate()).padStart(2,'0');
+  const in30   = OPEN.filter(r => r.situacao === 'A_VENCER' && r.venc && r.venc <= fimISO);
+  const over30 = OPEN.filter(r=>r.situacao==='VENCIDO' && r.dias > 30);
+  document.getElementById('k-30').textContent   = 'R$ '+BRL0(sum(in30,'aberto'));
+  document.getElementById('k-30n').textContent  = in30.length;
+  document.getElementById('k-30k').textContent  = 'Vence até ' + dt(fimISO);
+  document.getElementById('k-30d').textContent  = 'até o fim de ' + MES[fimMes.getMonth()] + '/' + fimMes.getFullYear();
+  document.getElementById('k-60').textContent   = 'R$ '+BRL0(sum(over30,'aberto'));
+  document.getElementById('k-60n').textContent  = over30.length;
+  document.getElementById('k-rec').textContent  = 'R$ '+MI(rec)+' mi';
+  document.getElementById('k-recn').textContent = recN;
+  document.getElementById('k-recd').textContent = recD;
+  document.getElementById('k-recp').textContent = 'jan a ' + MES[+fechadoAte.slice(5,7)-1] + '/' + fechadoAte.slice(0,4) + ' · meses fechados';
+  document.getElementById('k-pct').textContent  = (fat? (rec/fat*100):0).toFixed(1).replace('.',',')+'%';
+
+  /* seacrest */
+  document.getElementById('adv-tot').textContent   = 'R$ '+BRL(SEA.total||0);
+  document.getElementById('adv-pago').textContent  = 'R$ '+BRL(SEA.pago||0);
+  document.getElementById('adv-amt').textContent   = 'R$ '+BRL(SEA.aberto||0);
+  document.getElementById('adv-total').textContent = 'R$ '+BRL((SEA.aberto||0) + TOT);
+
+  /* idade */
+  hbars(document.getElementById('aging'),
+    AGE.map(a=>{ const g = OPEN.filter(r=>r.faixa===a.f); return {k:a.k,color:a.color,v:sum(g,'aberto'),n:g.length}; })
+       .filter(d=>d.n>0),
+    document.getElementById('aging-max'));
+
+  /* clientes */
+  const byG = {};
+  OPEN.forEach(r=>{ (byG[r.grupo] = byG[r.grupo] || []).push(r); });
+  hbars(document.getElementById('bycli'),
+    Object.keys(byG).map(g=>({k:g,v:sum(byG[g],'aberto'),n:byG[g].length})).sort((a,b)=>b.v-a.v),
+    document.getElementById('bycli-max'));
+
+  /* filtro de cliente, preservando a selecao */
+  const sel = document.getElementById('fgrupo');
+  const antes = sel.value;
+  sel.innerHTML = '<option value="">Todos os clientes</option>';
+  Object.keys(byG).sort().forEach(g=>{
+    const o = document.createElement('option'); o.value = g; o.textContent = g; sel.appendChild(o);
+  });
+  if (antes && byG[antes]) sel.value = antes; else { sel.value = ''; grp = ''; }
+
+  /* seletor de meses de vencimento, preservando a escolha */
+  (function(){
+    const sm = document.getElementById("fmes");
+    if (!sm) return;
+    const antes = sm.value;
+    const meses = [...new Set(OPEN.filter(r=>r.venc).map(r=>r.venc.slice(0,7)))].sort();
+    sm.innerHTML = '<option value="">Todos os meses</option>';
+    meses.forEach(m=>{ const o=document.createElement("option"); o.value=m; o.textContent=mesDe(m+"-01"); sm.appendChild(o); });
+    if (antes && meses.indexOf(antes)>=0) sm.value = antes; else { sm.value=""; mes=""; }
+  })();
+
+  renderMonthly();
+  renderVir();
+  renderCC();
+  renderPizza();
+  renderTable();
+  renderAvisos(payload.avisos);
+}
+
+/* ============ grafico mensal ============ */
+function avisarDados(msg){
+  const box = document.getElementById('avisos');
+  if (!box) return;
+  box.hidden = false;
+  box.innerHTML = '<b>Atencao</b> &mdash; ' + esc(msg);
+}
+
+function renderAvisos(av){
+  const box = document.getElementById('avisos');
+  if (!box) return;
+  if (!av || !av.length) { box.hidden = true; return; }
+  box.hidden = false;
+  box.innerHTML = '<b>' + av.length + (av.length===1 ? ' ponto de atenção na planilha</b>' : ' pontos de atenção na planilha</b>')
+    + ' &mdash; corrigi o que dava para corrigir, mas estes precisam de ajuste na origem:<ul>'
+    + av.map(function(a){ return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>';
+}
+
+/* Prazo entre o fim da medicao e o dinheiro entrar, por tipo de servico.
+   MCI leva 90 dias; o resto (fluidos, mao de obra, venda, locacao) leva 30. */
+function prazoBM(descricao){
+  return /\bMCI\b/.test(norm(descricao)) ? 90 : 30;
+}
+
+function renderMonthly(){
+  const map = {};
+  /* Todos os meses com movimento, de nov/2025 em diante.
+     A aba ao lado detalha dez/26, jan/27 e fev/27. */
+  /* O grafico comeca em jan/2026: 2025 fica fora de todas as contas do grafico. 2027 entra. */
+  const INICIO = '2026-01';
+  const dentro = k => k >= INICIO;
+  const balde = k => (map[k] = map[k] || {rec:0, ab:0, pf:0, nr:0, na:0, np:0});
+
+  ROWS.forEach(r=>{
+    /* em aberto: entra no mes do VENCIMENTO, que e quando o dinheiro deveria chegar */
+    if (r.venc && r.aberto > 0) {
+      const k = r.venc.slice(0,7);
+      if (dentro(k)) { const b = balde(k); b.ab += r.aberto; b.na++; }
+    }
+    /* recebido: entra no mes em que o dinheiro REALMENTE ENTROU (data de pagamento).
+       Sem data de pagamento lancada, cai no vencimento como aproximacao. */
+    const recebido = r.valor - r.aberto;
+    if (recebido > 0) {
+      const quando = r.dtpago || r.venc;
+      if (quando) {
+        const k = quando.slice(0,7);
+        if (dentro(k)) { const b = balde(k); b.rec += recebido; b.nr++; }
+      }
+    }
+  });
+
+  /* pedidos a faturar: fim do periodo de medicao do BM MAIS 30 DIAS, que e o
+     prazo entre fechar a medicao e o faturamento virar dinheiro. */
+  if (MD && MD.rows && MD.cols) {
+    const ix = {}; MD.cols.forEach((c,i)=> ix[c]=i);
+    MD.rows.forEach(r=>{
+      const v = Number(r[ix.valor]) || 0;
+      if (!v) return;
+      /* 1a escolha: a PREVISAO DE RECEBIMENTO lancada no quadro - ela ja embute
+         o prazo de cada contrato (a 3R de jul/ago, por exemplo, so entra em out).
+         Sem previsao lancada, cai para fim da medicao + prazo do servico. */
+      let d = null;
+      const prev = String(r[ix.previsao] || '').trim();
+      if (/^\d{4}-\d{2}-\d{2}/.test(prev)) {
+        d = new Date(prev + 'T00:00:00');
+      } else {
+        const partes = String(r[ix.periodo] || '').split(' - ');
+        const fim = (partes.length === 2 ? partes[1] : partes[0]).trim();
+        if (!/^\d{4}-\d{2}-\d{2}/.test(fim)) return;
+        d = new Date(fim + 'T00:00:00');
+        if (isNaN(d)) return;
+        d.setDate(d.getDate() + prazoBM(r[ix.descricao]));
+      }
+      if (!d || isNaN(d)) return;
+      const k = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0');
+      if (!dentro(k)) return;
+      const b = balde(k); b.pf += v; b.np++;
+    });
+  }
+
+  const keys = Object.keys(map).sort();
+  const svg = document.getElementById('monthly');
+  if (!keys.length) { svg.innerHTML = ''; return; }
+
+  const W=940, H=320, ML=54, MR=14, MT=32, MB=42;
+  const iw = W-ML-MR, ih = H-MT-MB;
+  const maxV = Math.max(...keys.map(k=>map[k].rec+map[k].ab+map[k].pf));
+  let step = 2e6;
+  while (maxV/step > 6) step *= 2;
+  const top = Math.max(step, Math.ceil(maxV/step)*step);
+  const y = v => MT + ih - (v/top)*ih;
+  const bw = Math.min(46, iw/keys.length*0.62);
+  const cx = i => ML + (i+0.5)*(iw/keys.length);
+
+  let s = '';
+  for(let v=0; v<=top+1; v+=step){
+    s += '<line x1="'+ML+'" x2="'+(W-MR)+'" y1="'+y(v).toFixed(1)+'" y2="'+y(v).toFixed(1)+
+         '" stroke="var(--grid)" stroke-width="1" shape-rendering="crispEdges"/>'+
+         '<text x="'+(ML-10)+'" y="'+(y(v)+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="var(--muted)">'+
+         (v===0?'0':MI(v))+'</text>';
+  }
+  s += '<text x="'+(ML-10)+'" y="'+(MT-16)+'" text-anchor="end" font-size="10" fill="var(--muted)">R$ mi</text>';
+  s += '<line x1="'+ML+'" x2="'+(W-MR)+'" y1="'+(MT+ih)+'" y2="'+(MT+ih)+'" stroke="var(--axis)" stroke-width="1" shape-rendering="crispEdges"/>';
+
+  keys.forEach((k,i)=>{
+    const d = map[k], x = cx(i)-bw/2;
+    const alt = v => v>0 ? Math.max(1.5,(v/top)*ih) : 0;
+    const hr = alt(d.rec), ha = alt(d.ab), hp = alt(d.pf);
+
+    /* empilhado de baixo para cima: recebido, em aberto, pedidos a faturar */
+    let topoY = MT + ih;
+    if (hr > 0) {
+      topoY -= hr;
+      s += '<rect x="'+x.toFixed(1)+'" y="'+topoY.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+hr.toFixed(1)+
+           '" rx="'+((ha>0||hp>0)?0:3)+'" fill="var(--s1)"/>';
+    }
+    if (ha > 0) {
+      topoY -= (ha + 2);
+      s += '<rect x="'+x.toFixed(1)+'" y="'+topoY.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+ha.toFixed(1)+
+           '" rx="'+(hp>0?0:3)+'" fill="var(--s2)"/>';
+    }
+    if (hp > 0) {
+      topoY -= (hp + 2);
+      s += '<rect x="'+x.toFixed(1)+'" y="'+topoY.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+hp.toFixed(1)+
+           '" rx="3" fill="var(--s3)"/>';
+    }
+
+    const yy = k.slice(0,4), mm = k.slice(5,7);
+    s += '<text x="'+cx(i).toFixed(1)+'" y="'+(MT+ih+18)+'" text-anchor="middle" font-size="11" fill="var(--ink-2)">'+MES[+mm-1]+'</text>';
+    if (mm === '01' || i === 0) s += '<text x="'+cx(i).toFixed(1)+'" y="'+(MT+ih+33)+'" text-anchor="middle" font-size="10" fill="var(--muted)">'+yy+'</text>';
+    
+    s += '<rect class="hit" data-k="'+k+'" x="'+(cx(i)-iw/keys.length/2).toFixed(1)+'" y="'+MT+'" width="'+(iw/keys.length).toFixed(1)+
+         '" height="'+ih+'" fill="transparent"/>';
+  });
+
+  svg.innerHTML = s;
+  svg.querySelectorAll('.hit').forEach(h=>{
+    const k = h.dataset.k, d = map[k];
+    const linhas = [];
+    if (d.rec > 0) linhas.push(['Recebido no mês','R$ '+BRL(d.rec)], ['  notas pagas', String(d.nr)]);
+    if (d.ab  > 0) linhas.push(['Em aberto (vence)','R$ '+BRL(d.ab)], ['  títulos', String(d.na)]);
+    if (d.pf  > 0) linhas.push(['Pedidos a faturar','R$ '+BRL(d.pf)], ['  pedidos', String(d.np)]);
+    if (!linhas.length) linhas.push(['Sem movimento','—']);
+    bindTip(h, MES[+k.slice(5,7)-1]+'/'+k.slice(0,4), linhas);
+  });
+}
+
+/* ============ tabela ============ */
+const STATE = { VENCIDO:{t:'Vencido',c:'var(--crit)'}, A_VENCER:{t:'A vencer',c:'var(--s1)'} };
+let abertos = {};   /* grupos expandidos */
+
+function mesDe(v){
+  if (!v) return "&mdash;";
+  return MES[+v.slice(5,7)-1] + "/" + v.slice(0,4);
+}
+
+function renderTable(){
+  let list = OPEN.slice();
+  if(filt==='vencido') list = list.filter(r=>r.situacao==='VENCIDO');
+  if(filt==='avencer') list = list.filter(r=>r.situacao==='A_VENCER');
+  if(grp) list = list.filter(r=>r.grupo===grp);
+  if(mes) list = list.filter(r=>r.venc && r.venc.slice(0,7)===mes);
+
+  const tb = document.getElementById('tbody');
+  if(!list.length){
+    tb.innerHTML = '<tr><td colspan="6" class="empty">Nenhum título em aberto com esse filtro.</td></tr>';
+    document.getElementById('tfoot').textContent = 'R$ ' + BRL(0);
+    document.getElementById('tbl-count').textContent = '0 de ' + OPEN.length + ' títulos';
+    return;
+  }
+
+  /* agrupa por cliente */
+  const porCli = {};
+  list.forEach(r => { (porCli[r.grupo] = porCli[r.grupo] || []).push(r); });
+  const nomes = Object.keys(porCli).sort((a,b)=>
+    porCli[b].reduce((s,r)=>s+r.aberto,0) - porCli[a].reduce((s,r)=>s+r.aberto,0));
+
+  /* com filtro de cliente ativo, abre sozinho */
+  if (grp) abertos[grp] = true;
+
+  let html = '';
+  nomes.forEach(nome => {
+    const itens = porCli[nome].slice().sort((a,b)=>{
+      const x = a.venc || '9999', y = b.venc || '9999';
+      return x < y ? -1 : x > y ? 1 : b.aberto - a.aberto;
+    });
+    const soma = itens.reduce((s,r)=>s+r.aberto,0);
+    const nv   = itens.filter(r=>r.situacao==='VENCIDO');
+    const somaV= nv.reduce((s,r)=>s+r.aberto,0);
+    const exp  = !!abertos[nome];
+
+    html += '<tr class="cligrp" data-g="'+esc(nome)+'" aria-expanded="'+exp+'" tabindex="0">' +
+      '<td colspan="6"><span class="tw">&#9654;</span> ' + esc(nome) +
+        '<span class="qt">' + itens.length + (itens.length===1?' título':' títulos') + '</span>' +
+        '<span class="gv">' +
+          (nv.length ? '<span class="venc">' + nv.length + ' vencido' + (nv.length>1?'s':'') + ' &middot; R$ ' + BRL(somaV) + '</span>' : '') +
+          'R$ ' + BRL(soma) +
+        '</span>' +
+      '</td></tr>';
+
+    itens.forEach(r=>{
+      const st = STATE[r.situacao];
+      const age = r.dias===null ? 'sem vencimento'
+                : r.dias > 0 ? r.dias+' dias em atraso'
+                : r.dias === 0 ? 'vence hoje'
+                : 'em '+(-r.dias)+' dias';
+      html += '<tr class="det" data-g="'+esc(nome)+'"' + (exp?'':' hidden') + '>'+
+        '<td class="num">'+dt(r.venc)+'</td>'+
+        '<td class="num" style="font-size:11.5px">'+mesDe(r.venc)+'</td>'+
+        '<td><span class="state"><i class="dot" style="background:'+st.c+'"></i>'+st.t+'</span>'+
+          '<div class="sub">'+age+'</div></td>'+
+        '<td class="cli">'+esc(r.cliente)+'<div class="sub">'+esc(r.origem)+'</div></td>'+
+        '<td class="num">'+esc(r.num)+'</td>'+
+        '<td class="r">'+BRL(r.aberto)+'</td>'+
+      '</tr>';
+    });
+  });
+  tb.innerHTML = html;
+
+  document.getElementById('tfoot').textContent = 'R$ '+BRL(sum(list,'aberto'));
+  document.getElementById('tbl-count').textContent =
+    list.length+' de '+OPEN.length+' títulos em '+nomes.length+(nomes.length===1?' cliente':' clientes')+
+    (mes ? ' · vencendo em '+mesDe(mes+'-01') : '')+
+    ' · clique no cliente para abrir';
+}
+
+/* abre e fecha o cliente */
+function alternar(tr){
+  const g = tr.dataset.g;
+  const exp = tr.getAttribute('aria-expanded') !== 'true';
+  tr.setAttribute('aria-expanded', String(exp));
+  abertos[g] = exp;
+  document.querySelectorAll('#tbody tr.det[data-g="'+CSS.escape(g)+'"]').forEach(x => { x.hidden = !exp; });
+}
+document.getElementById('tbody').addEventListener('click', e=>{
+  const tr = e.target.closest('tr.cligrp');
+  if (tr) alternar(tr);
+});
+document.getElementById('tbody').addEventListener('keydown', e=>{
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const tr = e.target.closest('tr.cligrp');
+  if (tr) { e.preventDefault(); alternar(tr); }
+});
+document.querySelectorAll('#sec-tit .chip').forEach(b=>{
+  b.addEventListener('click',()=>{
+    filt = b.dataset.f;
+    document.querySelectorAll('#sec-tit .chip').forEach(o=>o.setAttribute('aria-pressed', String(o===b)));
+    renderTable();
+  });
+});
+document.getElementById('fgrupo').addEventListener('change', e=>{ grp = e.target.value; renderTable(); });
+(function(){ const s=document.getElementById('fmes'); if(s) s.addEventListener('change', e=>{ mes = e.target.value; renderTable(); }); })();
+document.querySelectorAll('thead th button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const k = b.dataset.s;
+    if(sortK===k) sortD = -sortD; else { sortK=k; sortD = (k==='aberto'||k==='dias') ? -1 : 1; }
+    renderTable();
+  });
+});
+
+/* ============ pedidos a faturar (Monday) ============ */
+const MD_SNAPSHOT = {"board":"Pedidos a Faturar","boardId":"18364483331","url":"https://petro-house-force.monday.com/boards/18364483331","syncedAt":"2026-12-08T17:25:00.000Z","grupos":["Offshore e Fabricação","Petrobras e Transpetro","Transocean","SBM Offshore","Trident Energy"],"cols":["grupo","cliente","descricao","doc","cc","periodo","valor","previsao","status"],"rows":[["Offshore e Fabricação","3R PETROLEUM OFFSHORE S.A.","Serviço - Extraordinário","BM001-PTH-047-0689-26","","2026-10-31 - 2026-11-06",685823.14,"2027-01-20","Enviado para aprovação"],["Trident Energy","TRIDENT ENERGY - CONTRATO 4600000767","Linhas Negras","BM-PPM1-4600000767-2026-9-1","PTH25246","2026-08-22 - 2026-09-21",207547.03,"2026-10-22","Enviado para aprovação"],["Transocean","TRANSOCEAN - PO 18500011741","","","","",0,"",""]]};
+
+function classeStatus(s){
+  const u = String(s).toUpperCase();
+  if (u.indexOf('APROVA') >= 0 && u.indexOf('REPROV') < 0) return 'st-aprov';
+  if (u.indexOf('PREVIS') >= 0) return 'st-prev';
+  if (u.indexOf('LIBERAD') >= 0) return 'st-lib';
+  if (u.indexOf('REPROV') >= 0) return 'st-rep';
+  return 'st-out';
+}
+let MD = null, mdFilt = 'todos', mdGrp = '', mdAbertos = {};
+
+function renderMonday(md){
+  MD = md;
+  const corpo = document.getElementById('md-body');
+  if (!md || !md.rows) { corpo.innerHTML = '<tr><td colspan="7" class="mdempty">Quadro indisponível.</td></tr>'; return; }
+
+  const idx = {}; md.cols.forEach((c,i)=> idx[c]=i);
+  const v = r => Number(r[idx.valor])||0;
+  const emAprov = r => classeStatus(r[idx.status]) === 'st-aprov';
+
+  const aprov = md.rows.filter(emAprov);
+  const resto = md.rows.filter(r => !emAprov(r));
+  const somaA = aprov.reduce((s,r)=>s+v(r),0);
+  const somaR = resto.reduce((s,r)=>s+v(r),0);
+
+  document.getElementById('md-aprov').textContent   = 'R$ ' + BRL(somaA);
+  document.getElementById('md-aprov-n').textContent = aprov.length + (aprov.length===1?' pedido':' pedidos');
+  document.getElementById('md-prev').textContent    = 'R$ ' + BRL(somaR);
+  document.getElementById('md-prev-n').textContent  = resto.length + (resto.length===1?' pedido':' pedidos');
+  document.getElementById('md-tot').textContent     = 'R$ ' + BRL(somaA + somaR);
+  document.getElementById('md-when').textContent    = md.syncedAt ? ('quadro lido em ' + dt(md.syncedAt.slice(0,10))) : '';
+
+  /* seletor de empresa, preservando a escolha */
+  const sel = document.getElementById('md-emp');
+  if (sel) {
+    const antes = sel.value;
+    const todas = (md.grupos && md.grupos.length) ? md.grupos.slice() : [];
+    md.rows.forEach(r => { if (todas.indexOf(r[idx.grupo]) < 0) todas.push(r[idx.grupo]); });
+    sel.innerHTML = '<option value="">Todas as empresas</option>';
+    todas.forEach(g => { const o=document.createElement('option'); o.value=g; o.textContent=g; sel.appendChild(o); });
+    if (antes && todas.indexOf(antes) >= 0) sel.value = antes; else { sel.value=''; mdGrp=''; }
+  }
+  renderMdTable();
+  renderMonthly();
+  renderVir();
+  renderCC();
+}
+
+function renderMdTable(){
+  const md = MD; if (!md) return;
+  const corpo = document.getElementById('md-body');
+  const idx = {}; md.cols.forEach((c,i)=> idx[c]=i);
+  const v = r => Number(r[idx.valor])||0;
+  const emAprov = r => classeStatus(r[idx.status]) === 'st-aprov';
+
+  let linhas = md.rows.slice();
+  if (mdFilt === 'aprov') linhas = linhas.filter(emAprov);
+  if (mdFilt === 'prev')  linhas = linhas.filter(r => !emAprov(r));
+  if (mdGrp) linhas = linhas.filter(r => r[idx.grupo] === mdGrp);
+
+  /* empresas: todas quando sem filtro, so as com pedido quando filtrado */
+  const semFiltro = (mdFilt === 'todos' && !mdGrp);
+  let ordem = [];
+  if (semFiltro && md.grupos && md.grupos.length) ordem = md.grupos.slice();
+  linhas.forEach(r => { if (ordem.indexOf(r[idx.grupo]) < 0) ordem.push(r[idx.grupo]); });
+
+  const porGrupo = {};
+  ordem.forEach(g => porGrupo[g] = []);
+  linhas.forEach(r => { (porGrupo[r[idx.grupo]] = porGrupo[r[idx.grupo]] || []).push(r); });
+
+  ordem.sort((a,b)=>{
+    const na=(porGrupo[a]||[]).length, nb=(porGrupo[b]||[]).length;
+    if (!na && nb) return 1;
+    if (na && !nb) return -1;
+    return (porGrupo[b]||[]).reduce((s,r)=>s+v(r),0) - (porGrupo[a]||[]).reduce((s,r)=>s+v(r),0);
+  });
+
+  if (mdGrp) mdAbertos[mdGrp] = true;
+
+  let html = '';
+  ordem.forEach(nome => {
+    const lista = (porGrupo[nome]||[]).slice().sort((a,b)=>{
+      if (emAprov(a) !== emAprov(b)) return emAprov(a) ? -1 : 1;
+      return v(b) - v(a);
+    });
+    const sub  = lista.reduce((s,r)=>s+v(r),0);
+    const nApr = lista.filter(emAprov);
+    const somaApr = nApr.reduce((s,r)=>s+v(r),0);
+    const exp  = !!mdAbertos[nome];
+
+    html += '<tr class="cligrp" data-g="'+esc(nome)+'" aria-expanded="'+exp+'" tabindex="0">' +
+      '<td colspan="7"><span class="tw">&#9654;</span> ' + esc(nome) +
+        '<span class="qt">' + (lista.length ? lista.length + (lista.length===1?' pedido':' pedidos') : 'sem pedido') + '</span>' +
+        '<span class="gv">' +
+          (nApr.length ? '<span class="aprv">' + nApr.length + ' em aprovação &middot; R$ ' + BRL(somaApr) + '</span>' : '') +
+          (lista.length ? 'R$ ' + BRL(sub) : '&mdash;') +
+        '</span>' +
+      '</td></tr>';
+
+    if (!lista.length) {
+      html += '<tr class="vazio det" data-g="'+esc(nome)+'"' + (exp?'':' hidden') +
+              '><td colspan="7">Nenhum pedido lançado para esta empresa.</td></tr>';
+      return;
+    }
+    lista.forEach(r => {
+      const val = v(r);
+      html += '<tr class="det" data-g="'+esc(nome)+'"' + (exp?'':' hidden') + '>' +
+        '<td class="cli">' + esc(r[idx.cliente]) +
+          (r[idx.cc] ? '<div class="sub">' + esc(r[idx.cc]) + '</div>' : '') + '</td>' +
+        '<td>' + esc(r[idx.descricao]) + '</td>' +
+        '<td class="num" style="font-size:11px">' + (r[idx.doc] ? esc(r[idx.doc]) : '<span style="color:var(--muted)">—</span>') + '</td>' +
+        '<td class="num" style="font-size:11.5px">' + esc(periodoBr(r[idx.periodo])) + '</td>' +
+        '<td><span class="st ' + classeStatus(r[idx.status]) + '">' + esc(r[idx.status]) + '</span></td>' +
+        '<td class="r">' + (val ? BRL(val) : '<span class="semvalor">sem valor</span>') + '</td>' +
+        '<td class="num">' + dt(r[idx.previsao]) + '</td>' +
+      '</tr>';
+    });
+  });
+  if (!html) html = '<tr><td colspan="7" class="mdempty">Nenhum pedido com esse filtro.</td></tr>';
+  corpo.innerHTML = html;
+
+  const comPedido = ordem.filter(g => (porGrupo[g]||[]).length).length;
+  document.getElementById('md-note').textContent =
+    linhas.length + ' de ' + md.rows.length + ' pedidos em ' + comPedido +
+    (comPedido===1?' empresa':' empresas') + ' · clique na empresa para abrir';
+
+  const semValor = linhas.filter(r=>!v(r)).length;
+  document.getElementById('md-foot').textContent = semValor
+    ? (semValor + (semValor===1 ? ' pedido ainda sem valor lançado no Monday.' : ' pedidos ainda sem valor lançado no Monday.'))
+    : '';
+}
+
+/* abre e fecha a empresa */
+function alternarMd(tr){
+  const g = tr.dataset.g;
+  const exp = tr.getAttribute('aria-expanded') !== 'true';
+  tr.setAttribute('aria-expanded', String(exp));
+  mdAbertos[g] = exp;
+  document.querySelectorAll('#md-body tr.det[data-g="'+CSS.escape(g)+'"]').forEach(x => { x.hidden = !exp; });
+}
+document.getElementById('md-body').addEventListener('click', e=>{
+  const tr = e.target.closest('tr.cligrp');
+  if (tr) alternarMd(tr);
+});
+document.getElementById('md-body').addEventListener('keydown', e=>{
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const tr = e.target.closest('tr.cligrp');
+  if (tr) { e.preventDefault(); alternarMd(tr); }
+});
+document.querySelectorAll('#sec-md .chip').forEach(b=>{
+  b.addEventListener('click',()=>{
+    mdFilt = b.dataset.f;
+    document.querySelectorAll('#sec-md .chip').forEach(o=>o.setAttribute('aria-pressed', String(o===b)));
+    renderMdTable();
+  });
+});
+(function(){
+  const s = document.getElementById('md-emp');
+  if (s) s.addEventListener('change', e=>{ mdGrp = e.target.value; renderMdTable(); });
+})();
+function periodoBr(s){
+  if (!s) return '—';
+  const m = String(s).split(' - ');
+  if (m.length === 2) return dt(m[0]) + ' a ' + dt(m[1]);
+  return String(s);
+}
+renderMonday(MD_SNAPSHOT);
+
+/* ============ pedidos a faturar: le o export do quadro do Monday ============
+   Mesmo gesto do botao da planilha: clica, aponta o arquivo, atualiza.
+   As colunas SEMPRE sao achadas pelo nome do cabecalho, nunca por posicao. */
+const MD_ALIAS = {
+  cliente:   ['CLIENTES','CLIENTE','NAME','NOME','ITEM','ITEM NAME'],
+  periodo:   ['PERIODO DE MEDICAO','PERIODO'],
+  descricao: ['DESCRICAO'],
+  cc:        ['CENTRO DE CUSTO','CC'],
+  doc:       ['BM/RM/FRS #','BM/RM/FRS N','BM RM FRS #','BM/RM/FRS NO'],
+  valor:     ['VALOR'],
+  previsao:  ['PREVISAO DE RECEBIMENTO','PREVISAO'],
+  status:    ['STATUS INTERNO','STATUS']
+};
+function mdCab(s){ return cabecalho(s).replace(/\s+/g,' ').trim(); }
+
+/* o periodo de medicao vem como intervalo: "2026-07-16 - 2026-08-15" */
+function mdPeriodo(v){
+  if (v === null || v === undefined || v === '') return '';
+  if (v instanceof Date) return iso(v);
+  const s = String(v).trim();
+  const p = s.split(/\s+[-–]\s+/);
+  if (p.length === 2) {
+    const a = toDate(p[0]), b = toDate(p[1]);
+    if (a && b) return iso(a) + ' - ' + iso(b);
+  }
+  return s;
+}
+
+function lerQuadroMonday(wb){
+  let grid = [];
+  wb.SheetNames.forEach(n => { const g = gridDe(wb.Sheets[n]); if (g.length > grid.length) grid = g; });
+
+  const achaCab = row => {
+    const achou = {};
+    for (let c = 0; c < row.length; c++){
+      const h = mdCab(row[c]);
+      if (!h) continue;
+      for (const k in MD_ALIAS){
+        if (achou[k] === undefined && MD_ALIAS[k].indexOf(h) >= 0) achou[k] = c;
+      }
+    }
+    return (achou.cliente !== undefined && achou.valor !== undefined) ? achou : null;
+  };
+
+  const rows = [], grupos = [];
+  let col = null, grupo = '';
+
+  for (let i = 0; i < grid.length; i++){
+    const row = grid[i];
+    if (!row) continue;
+    const cheias = [];
+    for (let c = 0; c < row.length; c++){
+      const v = row[c];
+      if (v !== null && v !== undefined && String(v).trim() !== '') cheias.push(c);
+    }
+    if (!cheias.length) continue;
+
+    const cab = achaCab(row);
+    if (cab) { col = cab; continue; }
+
+    /* linha com uma celula so = nome do grupo (o Monday prefixa com o nome do quadro) */
+    if (cheias.length === 1) {
+      const g = String(row[cheias[0]]).trim().replace(/^Pedidos a Faturar\s*[-–]\s*/i,'').trim();
+      if (g) { grupo = g; if (grupos.indexOf(g) < 0) grupos.push(g); }
+      continue;
+    }
+
+    if (!col) continue;
+    const g = k => (col[k] === undefined || row[col[k]] === null || row[col[k]] === undefined) ? '' : row[col[k]];
+    const cliente = String(g('cliente')).trim();
+    if (!cliente || /^(total|subtotal)\b/i.test(cliente)) continue;
+
+    const dPrev = toDate(g('previsao'));
+    rows.push([
+      grupo || '(sem grupo)',
+      cliente,
+      String(g('descricao')).trim(),
+      String(g('doc')).trim(),
+      String(g('cc')).trim(),
+      mdPeriodo(g('periodo')),
+      toNum(g('valor')) || 0,
+      dPrev ? iso(dPrev) : '',
+      String(g('status')).trim()
+    ]);
+  }
+
+  if (!rows.length) {
+    throw new Error('Não achei pedidos neste arquivo. Ele precisa ser o export do quadro "Pedidos a Faturar" do Monday, com as colunas Clientes e Valor.');
+  }
+  return {
+    board: 'Pedidos a Faturar',
+    boardId: '18364483331',
+    url: 'https://petro-house-force.monday.com/boards/18364483331',
+    cols: ['grupo','cliente','descricao','doc','cc','periodo','valor','previsao','status'],
+    rows: rows,
+    grupos: grupos,
+    syncedAt: new Date().toISOString()
+  };
+}
+
+const elMdBtn  = document.getElementById('btn-md');
+const elMdFile = document.getElementById('md-file');
+const elMdSync = document.getElementById('md-sync-note');
+
+function mdAviso(html, erro){
+  if (!elMdSync) return;
+  elMdSync.innerHTML = html;
+  elMdSync.style.color = erro ? 'var(--s2)' : '';
+}
+
+function salvarMonday(md){
+  try { localStorage.setItem('petro-monday', JSON.stringify(md)); } catch(e){}
+  if (!mdRef) { mdAviso('Atualizado <em>só neste navegador</em>.', true); return; }
+  mdRef.set(md).catch(err => {
+    const c = err && err.code;
+    if (c === 'not_granted' || c === 'capability_disabled' || c === 'revoked') return;
+    mdAviso('Atualizado <em>só neste navegador</em> — não consegui publicar para os outros.', true);
+  });
+}
+
+async function sincronizarMonday(){
+  if (typeof XLSX === 'undefined') { mdAviso('O leitor de planilhas não carregou. Recarregue a página.', true); return; }
+  const f = await new Promise(res => {
+    elMdFile.value = '';
+    elMdFile.onchange = () => res((elMdFile.files && elMdFile.files[0]) || null);
+    elMdFile.click();
+  });
+  if (!f) return;
+  elMdBtn.disabled = true;
+  mdAviso('Lendo <em>' + esc(f.name) + '</em>…', false);
+  try {
+    const wb = XLSX.read(await f.arrayBuffer(), {type:'array', cellDates:true});
+    const md = lerQuadroMonday(wb);
+    md.fileName = f.name;
+    renderMonday(md);
+    salvarMonday(md);
+    const tot = md.rows.reduce((s,r) => s + (Number(r[6]) || 0), 0);
+    mdAviso(md.rows.length + (md.rows.length === 1 ? ' pedido' : ' pedidos')
+            + ' &middot; R$ ' + BRL(tot) + ' <em>&middot; ' + esc(f.name) + '</em>', false);
+  } catch (err) {
+    mdAviso(esc(err && err.message ? err.message : 'Não consegui ler este arquivo.'), true);
+  } finally {
+    elMdBtn.disabled = false;
+  }
+}
+if (elMdBtn) elMdBtn.addEventListener('click', sincronizarMonday);
+
+/* ============ sincronizacao ============ */
+const elState  = document.getElementById('sync-state');
+const elTxt    = document.getElementById('sync-txt');
+const elBtn    = document.getElementById('btn-sync');
+const elFile   = document.getElementById('file-in');
+const elTrocar = document.getElementById('btn-trocar');
+let ultimoSync = null;
+let handle = null;
+
+function setState(s, txt){
+  elState.dataset.s = s;
+  elTxt.innerHTML = txt;
+  elBtn.dataset.busy = (s==='busy') ? '1' : '0';
+  elBtn.disabled = (s==='busy');
+}
+function carimbo(p){
+  if (!p.syncedAt) return 'Atualizado ' + dt(p.baseDate || '2026-09-04') + ' &middot; automático';
+  const d = new Date(p.syncedAt);
+  const q = n => String(n).padStart(2,'0');
+  return 'Sincronizado ' + q(d.getDate())+'/'+q(d.getMonth()+1)+'/'+d.getFullYear()
+       + ' às ' + q(d.getHours())+':'+q(d.getMinutes())
+       + (p.fileName ? ' <em>&middot; '+esc(p.fileName)+'</em>' : '');
+}
+
+/* --- lembra o arquivo escolhido, para os proximos cliques relerem ele --- */
+function idb(){
+  return new Promise((res,rej)=>{
+    const r = indexedDB.open('petro-receber',1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => res(r.result);
+    r.onerror   = () => rej(r.error);
+  });
+}
+async function guardarHandle(h){
+  try {
+    const d = await idb();
+    await new Promise((res,rej)=>{
+      const tx = d.transaction('kv','readwrite');
+      tx.objectStore('kv').put(h,'arquivo');
+      tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+    });
+  } catch(e){}
+}
+async function lerHandle(){
+  try {
+    const d = await idb();
+    return await new Promise(res=>{
+      const tx = d.transaction('kv','readonly');
+      const q  = tx.objectStore('kv').get('arquivo');
+      q.onsuccess = () => res(q.result || null);
+      q.onerror   = () => res(null);
+    });
+  } catch(e){ return null; }
+}
+function mostrarTrocar(){ if (elTrocar) elTrocar.hidden = !handle; }
+
+function viaInput(){
+  return new Promise(res=>{
+    let pronto = false;
+    const fim = v => {
+      if (pronto) return;
+      pronto = true;
+      elFile.removeEventListener('change', onChange);
+      elFile.removeEventListener('cancel', onCancel);
+      res(v);
+    };
+    const onChange = () => fim(elFile.files && elFile.files[0] ? elFile.files[0] : null);
+    const onCancel = () => fim(null);
+    elFile.addEventListener('change', onChange);
+    elFile.addEventListener('cancel', onCancel);
+    elFile.value = '';
+    elFile.click();
+  });
+}
+
+async function pegarArquivo(forcarEscolha){
+  if (!forcarEscolha && handle) {
+    try {
+      let perm = await handle.queryPermission({mode:'read'});
+      if (perm !== 'granted') perm = await handle.requestPermission({mode:'read'});
+      if (perm === 'granted') return await handle.getFile();
+    } catch(e){ handle = null; mostrarTrocar(); }
+  }
+  if (typeof window.showOpenFilePicker === 'function') {
+    try {
+      const escolha = await window.showOpenFilePicker({
+        multiple: false,
+        types: [{ description: 'Planilha do Excel',
+                  accept: {'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':['.xlsx','.xlsm']} }]
+      });
+      handle = escolha[0];
+      guardarHandle(handle);
+      mostrarTrocar();
+      return await handle.getFile();
+    } catch(e){
+      if (e && e.name === 'AbortError') return null;
+    }
+  }
+  return await viaInput();
+}
+
+async function sincronizar(forcarEscolha){
+  if (typeof XLSX === 'undefined') {
+    setState('err','Não foi possível carregar o leitor de planilhas. Recarregue a página.');
+    return;
+  }
+  let f = null;
+  try { f = await pegarArquivo(forcarEscolha); } catch(e){ f = null; }
+  if (!f) return;
+  setState('busy','Lendo <em>'+esc(f.name)+'</em>…');
+  try {
+    const wb = XLSX.read(await f.arrayBuffer(), {type:'array'});
+    const payload = lerPlanilha(wb);
+    payload.fileName = f.name;
+    payload.syncedAt = new Date().toISOString();
+    renderAll(payload);
+    ultimoSync = payload.syncedAt;
+    setState('fresh', carimbo(payload));
+    salvar(payload);
+  } catch (err) {
+    setState('err', esc(err && err.message ? err.message : 'Não consegui ler este arquivo.'));
+  }
+}
+
+elBtn.addEventListener('click', () => sincronizar(false));
+if (elTrocar) elTrocar.addEventListener('click', e => { e.preventDefault(); sincronizar(true); });
+lerHandle().then(h => { if (h) { handle = h; mostrarTrocar(); } });
+/* ============ persistencia ============ */
+let dbRef = null, mdRef = null;
+function salvar(payload){
+  try { localStorage.setItem('petro-receber', JSON.stringify(payload)); } catch(e){}
+  if (!dbRef) return;
+  dbRef.set(payload).catch(err=>{
+    const c = err && err.code;
+    if (c === 'not_granted' || c === 'capability_disabled' || c === 'revoked') return;
+    setState('fresh', carimbo(payload) + ' <em>· só neste navegador</em>');
+  });
+}
+function local(){
+  try {
+    const raw = localStorage.getItem('petro-receber');
+    if (!raw) return null;
+    const p = JSON.parse(raw);
+    return payloadValido(p) ? p : null;
+  } catch(e){ return null; }
+}
+
+/* estado inicial: nunca em branco */
+const inicial = local() || SNAPSHOT;
+renderAll(inicial);
+ultimoSync = inicial.syncedAt || null;
+setState(inicial.syncedAt ? 'fresh' : 'idle', carimbo(inicial));
+
+/* db: compartilha a ultima sincronizacao entre quem abrir o painel */
+if (window.claude && typeof window.claude.use === 'function') {
+  window.claude.use('db').then(db => {
+    if (!db) return;
+    dbRef = db.doc('sync/latest');
+    mdRef = db.doc('sync/monday');
+    mdRef.onSnapshot(s => {
+      if (s.exists) { const m = s.data(); if (m && m.rows) renderMonday(m); }
+    }, () => {});
+    dbRef.onSnapshot(snap => {
+      if (!snap.exists) return;
+      const p = snap.data();
+      if (!p || !p.rows || !p.rows.length) return;
+      if (!payloadValido(p)) { avisarDados('Os dados publicados no servidor vieram corrompidos e foram ignorados. O painel esta mostrando a ultima leitura valida da planilha.'); return; }
+      if (p.syncedAt && p.syncedAt === ultimoSync) return;
+      if (ultimoSync && p.syncedAt && p.syncedAt < ultimoSync) return;
+      renderAll(p);
+      ultimoSync = p.syncedAt || null;
+      setState('fresh', carimbo(p));
+      try { localStorage.setItem('petro-receber', JSON.stringify(p)); } catch(e){}
+    }, () => {});
+  }).catch(()=>{});
+}
+</script>
