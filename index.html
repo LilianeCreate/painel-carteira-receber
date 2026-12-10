@@ -2501,8 +2501,11 @@ function salvarMonday(md){
   if (!mdRef) { mdAviso('Atualizado <em>só neste navegador</em>.', true); return; }
   mdRef.set(md).catch(err => {
     const c = err && err.code;
-    if (c === 'not_granted' || c === 'capability_disabled' || c === 'revoked') return;
-    mdAviso('Atualizado <em>só neste navegador</em> — não consegui publicar para os outros.', true);
+    /* sem permissao de gravar e justamente quando os outros NAO vao ver: avise. */
+    const semPermissao = (c === 'not_granted' || c === 'capability_disabled' || c === 'revoked');
+    mdAviso(semPermissao
+      ? 'Atualizado <em>só neste navegador</em> — o painel não tem permissão para publicar para os outros.'
+      : 'Atualizado <em>só neste navegador</em> — não consegui publicar para os outros.', true);
   });
 }
 
@@ -2664,11 +2667,14 @@ lerHandle().then(h => { if (h) { handle = h; mostrarTrocar(); } });
 let dbRef = null, mdRef = null;
 function salvar(payload){
   try { localStorage.setItem('petro-receber', JSON.stringify(payload)); } catch(e){}
-  if (!dbRef) return;
+  if (!dbRef) { setState('fresh', carimbo(payload) + ' <em>· só neste navegador</em>'); return; }
   dbRef.set(payload).catch(err=>{
     const c = err && err.code;
-    if (c === 'not_granted' || c === 'capability_disabled' || c === 'revoked') return;
-    setState('fresh', carimbo(payload) + ' <em>· só neste navegador</em>');
+    /* idem: calar aqui fazia o painel dizer 'atualizado' com o dado so no navegador dela. */
+    const semPermissao = (c === 'not_granted' || c === 'capability_disabled' || c === 'revoked');
+    setState('fresh', carimbo(payload) + (semPermissao
+      ? ' <em>· só neste navegador — sem permissão para publicar</em>'
+      : ' <em>· só neste navegador</em>'));
   });
 }
 function local(){
