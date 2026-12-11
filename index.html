@@ -307,6 +307,9 @@ footer.meth b{color:var(--ink-2);font-weight:600}
 .pielist .vazio{color:var(--muted);border:0}
 @media (max-width:520px){ .pizza{gap:14px} .pizza svg{width:128px;height:128px} }.abas{margin:2px 0 12px}
 .virmes{margin:0 0 14px}
+.virsel{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.virsel label{font-size:12px;color:var(--muted)}
+.virsel select{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--hair-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--ink)}
 .virhd{display:flex;align-items:baseline;gap:10px;padding:0 0 6px;border-bottom:2px solid var(--grid)}
 .virhd b{font-size:14px;color:var(--ink);text-transform:capitalize}
 .virhd span{font-size:11.5px;color:var(--muted);flex:1}
@@ -528,7 +531,7 @@ tr.det td{background:var(--surface)}
 @media (max-width:760px){.herobar{gap:18px}.hb-side{margin-left:0;gap:22px}}
 
 /* ===== indicadores em uma linha ===== */
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media (max-width:1080px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ===== lateral vira topo no celular ===== */
@@ -686,11 +689,6 @@ table{max-width:none}
         <div class="v" id="k-rec">—</div>
         <div class="n"><em id="k-recn">—</em> de <em id="k-recd">—</em> notas &middot; <span id="k-recp">—</span></div>
       </div>
-      <div class="kpi">
-        <div class="k">Índice de liquidação</div>
-        <div class="v" id="k-pct">—</div>
-        <div class="n">do emitido no período já recebido</div>
-      </div>
   </section>
 
   <hr class="divisor">
@@ -769,7 +767,7 @@ table{max-width:none}
     <div class="panel">
       <header>
         <h2>Notas emitidas por cliente</h2>
-        <span class="note">grupo econômico</span>
+        <span class="note">valor bruto emitido em 2026 &middot; total do ano</span>
       </header>
       <div class="hbars" id="bycli"></div>
       <div class="axnote"><span class="tt">Total</span><span id="bycli-max">—</span></div>
@@ -783,7 +781,7 @@ table{max-width:none}
     </header>
     <div class="chips abas" role="group" aria-label="Escolher o período">
       <button class="chip" data-aba="ano" aria-pressed="true">Gráfico</button>
-      <button class="chip" data-aba="vir" aria-pressed="false">Dez/26 em diante · por quinzena</button>
+      <button class="chip" data-aba="vir" aria-pressed="false">Mês a mês · por quinzena</button>
       <button class="chip" data-aba="cc" aria-pressed="false">Centro de custo</button>
     </div>
     <div id="aba-ano">
@@ -796,6 +794,8 @@ table{max-width:none}
       </div>
     </div>
     <div id="aba-vir" hidden>
+      <div class="virsel"><label for="vir-mes">Mês</label>
+        <select id="vir-mes" aria-label="Escolher o mês a exibir"></select></div>
       <div id="vir-body"></div>
     </div>
     <div id="aba-cc" hidden>
@@ -852,7 +852,7 @@ table{max-width:none}
 
   <section class="panel" id="sec-cli">
     <header>
-      <h2>Notas emitidas por cliente</h2>
+      <h2>Liquidado e em aberto por cliente</h2>
       <span class="note" id="cli-cab">—</span>
     </header>
     <div class="chartbox"><svg class="chart" id="cli-chart" role="img" aria-label="Total faturado para cada cliente em 2026, separado entre a parte já liquidada e a parte ainda em aberto"></svg></div>
@@ -1296,7 +1296,8 @@ function renderCC(){
 /* De dezembro/2026 em diante, cada mes que ainda tem titulo em aberto ou pedido
    a faturar entra sozinho. Antes eram tres meses fixos, e marco/2027 - que so
    nasceu com as NF 674 e 675 - ficava invisivel aqui. */
-const VIR_INICIO = '2026-12';
+const VIR_INICIO = '2026-01';   /* todos os meses de 2026 em diante */
+let virSel = '', virManual = false;   /* enquanto ela nao escolhe, acompanha o mes corrente */
 function virMeses(){
   const m = new Set();
   ROWS.forEach(r => {
@@ -1321,7 +1322,19 @@ function renderVir(){
   let html = '';
   let geral = 0;
 
-  virMeses().forEach(mk => {
+  /* seletor: todos os meses com algo a receber; abre no mes corrente */
+  const todos = virMeses();
+  const atual = BASE.slice(0,7);
+  if (!virManual) virSel = todos.indexOf(atual) >= 0 ? atual : '';
+  if (virSel && todos.indexOf(virSel) < 0) virSel = '';
+  const sel = document.getElementById('vir-mes');
+  if (sel) {
+    sel.innerHTML = '<option value="">Todos os meses</option>' + todos.map(mk =>
+      '<option value="' + mk + '">' + MES[+mk.slice(5,7)-1] + '/' + mk.slice(0,4) + (mk === atual ? ' (mês atual)' : '') + '</option>').join('');
+    sel.value = virSel;
+  }
+
+  todos.filter(mk => !virSel || mk === virSel).forEach(mk => {
     const tits = ROWS.filter(r => r.aberto > 0 && r.venc && r.venc.slice(0,7) === mk)
                      .sort((a,b)=> a.venc < b.venc ? -1 : 1);
     let peds = [];
@@ -1383,11 +1396,12 @@ function renderVir(){
     html += '</div>';
   });
 
-  html += '<div class="axnote"><span class="tt">Total dos três meses</span><span>R$ ' + BRL(geral) + '</span></div>';
+  html += '<div class="axnote"><span class="tt">' + (virSel ? 'Total de ' + MES[+virSel.slice(5,7)-1] + '/' + virSel.slice(0,4) : 'Total de todos os meses') + '</span><span>R$ ' + BRL(geral) + '</span></div>';
   host.innerHTML = html;
 }
 
-/* troca entre a aba de 2026 e a dos tres meses */
+(function(){ const s=document.getElementById('vir-mes'); if(s) s.addEventListener('change', e=>{ virSel = e.target.value; virManual = true; renderVir(); }); })();
+/* troca entre a aba de 2026 e a dos meses a receber */
 (function(){
   const botoes = document.querySelectorAll('.abas .chip');
   if (!botoes.length) return;
@@ -1398,7 +1412,7 @@ function renderVir(){
     document.getElementById('aba-vir').hidden = (v !== 'vir');
     document.getElementById('aba-cc').hidden  = (v !== 'cc');
     const nota = document.getElementById('mo-note');
-    const notas = {ano:'2026 e 2027, em milhões de reais', vir:'o que ainda vai entrar, nota a nota', cc:'faturado e em aberto por centro de custo'};
+    const notas = {ano:'2026 e 2027, em milhões de reais', vir:'o que ainda vai entrar, nota a nota · escolha o mês', cc:'faturado e em aberto por centro de custo'};
     if (nota) nota.textContent = notas[v] || '';
   }));
 })();
@@ -1478,7 +1492,8 @@ function renderPizza(){
 }
 
 /* ============ barras horizontais ============ */
-function hbars(host, items, maxEl){
+function hbars(host, items, maxEl, cfg){
+  cfg = cfg || {};
   const max = Math.max(1, ...items.map(d=>d.v));
   host.innerHTML = '';
   items.forEach(d=>{
@@ -1489,7 +1504,8 @@ function hbars(host, items, maxEl){
         '<span class="t" title="'+esc(d.k)+'">'+esc(d.k)+'</span></div>'+
       '<div class="track"><div class="fill" style="width:'+Math.max(0.6,d.v/max*100)+'%;background:'+(d.color||'var(--s1)')+'"></div></div>'+
       '<div class="val">'+BRL0(d.v)+' <span class="cnt">('+d.n+')</span></div>';
-    bindTip(row, d.k, [['Em aberto','R$ '+BRL(d.v)],['Títulos',String(d.n)],['Do saldo',(TOT? (d.v/TOT*100):0).toFixed(1).replace('.',',')+'%']]);
+    const baseTot = cfg.total || TOT;
+    bindTip(row, d.k, [[cfg.rotulo||'Em aberto','R$ '+BRL(d.v)],[cfg.cnt||'Títulos',String(d.n)],[cfg.part||'Do saldo',(baseTot? (d.v/baseTot*100):0).toFixed(1).replace('.',',')+'%']]);
     host.appendChild(row);
   });
   maxEl.textContent = 'R$ ' + BRL(items.reduce(function(s,d){return s+d.v;},0));
@@ -1871,23 +1887,22 @@ function renderAll(payload){
   document.getElementById('hero-venc').textContent    = 'R$ '+BRL0(venc);
   document.getElementById('hero-avencer').textContent = 'R$ '+BRL0(aven);
 
-  /* Em vez de uma janela corrida de 30 dias, que corta o mes no meio,
-     a conta vai ate o ULTIMO DIA do mes seguinte - um mes fechado. */
-  const fimMes = new Date(base.getFullYear(), base.getMonth() + 2, 0);
+  /* A conta vai ate o ULTIMO DIA DO MES CORRENTE (a pedido: o que vence dentro
+     do proprio mes, nao o mes seguinte tambem). */
+  const fimMes = new Date(base.getFullYear(), base.getMonth() + 1, 0);
   const fimISO = fimMes.getFullYear() + '-' + String(fimMes.getMonth()+1).padStart(2,'0') + '-' + String(fimMes.getDate()).padStart(2,'0');
-  const in30   = OPEN.filter(r => r.situacao === 'A_VENCER' && r.venc && r.venc <= fimISO);
+  const in30   = OPEN.filter(r => r.venc && r.venc.slice(0,7) === fimISO.slice(0,7));   /* tudo que vence no mes, ja vencido ou nao: bate com a aba mensal */
   const over30 = OPEN.filter(r=>r.situacao==='VENCIDO' && r.dias > 30);
   document.getElementById('k-30').textContent   = 'R$ '+BRL0(sum(in30,'aberto'));
   document.getElementById('k-30n').textContent  = in30.length;
-  document.getElementById('k-30k').textContent  = 'Vence até ' + dt(fimISO);
-  document.getElementById('k-30d').textContent  = 'até o fim de ' + MES[fimMes.getMonth()] + '/' + fimMes.getFullYear();
+  document.getElementById('k-30k').textContent  = 'Vence em ' + MES[fimMes.getMonth()] + '/' + fimMes.getFullYear();
+  document.getElementById('k-30d').textContent  = 'vencimento de 01 a ' + dt(fimISO).slice(0,5);
   document.getElementById('k-60').textContent   = 'R$ '+BRL0(sum(over30,'aberto'));
   document.getElementById('k-60n').textContent  = over30.length;
   document.getElementById('k-rec').textContent  = 'R$ '+MI(rec)+' mi';
   document.getElementById('k-recn').textContent = recN;
   document.getElementById('k-recd').textContent = recD;
   document.getElementById('k-recp').textContent = 'jan a ' + MES[+fechadoAte.slice(5,7)-1] + '/' + fechadoAte.slice(0,4) + ' · meses fechados';
-  document.getElementById('k-pct').textContent  = (fat? (rec/fat*100):0).toFixed(1).replace('.',',')+'%';
 
   /* seacrest */
   document.getElementById('adv-tot').textContent   = 'R$ '+BRL(SEA.total||0);
@@ -1902,11 +1917,17 @@ function renderAll(payload){
     document.getElementById('aging-max'));
 
   /* clientes */
+  /* "Notas emitidas por cliente": VALOR BRUTO emitido em 2026, ano inteiro
+     (inclui o mes em curso), e nao o saldo em aberto. */
   const byG = {};
-  OPEN.forEach(r=>{ (byG[r.grupo] = byG[r.grupo] || []).push(r); });
+  OPEN.forEach(r=>{ (byG[r.grupo] = byG[r.grupo] || []).push(r); });   /* filtro de cliente da tabela */
+  const emi = {};
+  ROWS.forEach(r=>{ const k = r.grupo || r.cliente || '(sem cliente)'; (emi[k] = emi[k] || []).push(r); });
+  const totEmi = sum(ROWS,'valor');
   hbars(document.getElementById('bycli'),
-    Object.keys(byG).map(g=>({k:g,v:sum(byG[g],'aberto'),n:byG[g].length})).sort((a,b)=>b.v-a.v),
-    document.getElementById('bycli-max'));
+    Object.keys(emi).map(g=>({k:g,v:sum(emi[g],'valor'),n:emi[g].length})).sort((a,b)=>b.v-a.v),
+    document.getElementById('bycli-max'),
+    {rotulo:'Emitido em 2026 (bruto)', cnt:'Notas', part:'Do total emitido', total:totEmi});
 
   /* filtro de cliente, preservando a selecao */
   const sel = document.getElementById('fgrupo');
